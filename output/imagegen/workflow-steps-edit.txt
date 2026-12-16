@@ -1,0 +1,14 @@
+Tool: Built-in image generation editor
+Output: public/assets/photos/blog-automation-workflow.png
+
+Use case: text-localization / precise-object-edit.
+Asset type: existing LeeQ website automation article photograph.
+Input image: edit target, preserve this exact full photograph.
+Primary request: add readable step text beneath each of the four existing icons on the white paper process cards laid horizontally across the table.
+From left to right, exactly:
+Document icon: "1. Submit request"
+Envelope icon: "2. Send notification"
+Gear icons: "3. Automate tasks"
+Checkmark icon: "4. Complete"
+Keep the four existing icons visible above their labels and the teal arrows connecting the cards. Use crisp dark teal, medium-weight sans-serif lettering, neatly fitted to each card's perspective. Two lines of label text are fine. Slightly reduce icons within their existing cards only if needed to fit readable labels.
+Preserve all three people, their faces, hands, poses and clothing, the office, whiteboard, plants, laptop, framing, lighting, colors and the LeeQ branded notebook exactly. Keep the 3:2 landscape composition. Change only the four paper cards to add these step labels. No new people, watermark, extra captions or other modifications.

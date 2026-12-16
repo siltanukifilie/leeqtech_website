@@ -1,0 +1,12 @@
+Tool: Built-in image generation editor
+Output: public/assets/photos/blog-ai-starting-point.png
+
+Use case: precise-object-edit.
+Asset type: existing LeeQ website article photograph.
+Input image: edit target.
+
+Make exactly two localized changes:
+1. On the silver laptop lid in the lower left/center, remove ONLY the off-white rounded rectangular sticker background behind the existing LeeQ wordmark. Restore the silver metal texture and natural lighting behind and between the letters. Preserve the existing LeeQ lettering, its size, placement, angle, dark navy "Lee" and teal-blue "Q". The wordmark must appear printed directly on the metal with no white patch, badge, outline or sticker border.
+2. Add the same small, crisp "LeeQ" wordmark centered on the camera-facing side of the cream ceramic mug with the dark teal rim near the middle of the desk. Use matching navy "Lee" and teal-blue "Q". Make it a natural printed ceramic logo with correct surface curvature and lighting, no rectangular background. The wordmark should be legible, modest in size, and fully contained within the front of the mug.
+
+Preserve the two people and every face, expression, hand, pose and clothing detail; the office and city view; large monitor and dashboard; laptop geometry; desk, notebook, books and plants; lighting, palette, camera viewpoint and full 3:2 framing. Keep the existing LeeQ marking on the monitor and the white LeeQ tent card at lower right unchanged. Do not remove the white tent card. No other changes, no added objects, captions or watermark.

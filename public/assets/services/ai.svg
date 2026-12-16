@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none">
+  <title>Connected knowledge and AI</title>
+  <desc>Four knowledge sources connect to an intelligent central processor.</desc>
+  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#153B39" flood-opacity=".1"/></filter></defs>
+  <circle cx="300" cy="160" r="117" stroke="#EDF2EE" stroke-width="2" stroke-dasharray="5 12"/>
+  <path d="M170 87h37c29 0 26 39 50 39m173-39h-37c-29 0-26 39-50 39M170 233h37c29 0 26-39 50-39m173 39h-37c-29 0-26-39-50-39" stroke="#FAF7F0" stroke-width="10" stroke-linecap="round"/>
+  <path d="M170 87h37c29 0 26 39 50 39m173-39h-37c-29 0-26 39-50 39M170 233h37c29 0 26-39 50-39m173 39h-37c-29 0-26-39-50-39" stroke="#245DE8" stroke-width="3" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="77" y="40" width="103" height="92" rx="19" fill="#FFFDF8"/>
+    <rect x="420" y="40" width="103" height="92" rx="19" fill="#FFFDF8"/>
+    <rect x="77" y="188" width="103" height="92" rx="19" fill="#FFFDF8"/>
+    <rect x="420" y="188" width="103" height="92" rx="19" fill="#FFFDF8"/>
+    <rect x="237" y="97" width="126" height="126" rx="26" fill="#FAF7F0"/>
+  </g>
+  <g stroke="#153B39" stroke-width="4" stroke-linecap="round"><path d="M271 88v-9m19 9v-9m20 9v-9m19 9v-9M271 232v9m19-9v9m20-9v9m19-9v9M228 131h-9m9 19h-9m9 20h-9m9 19h-9M372 131h9m-9 19h9m-9 20h9m-9 19h9"/></g>
+  <rect x="252" y="112" width="96" height="96" rx="18" fill="#245DE8"/>
+  <path d="m276 139 48 42m0-42-48 42m0-42 24 21 24-21m-48 42 24-21 24 21" stroke="#FFFDF8" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#FFFDF8"><circle cx="276" cy="139" r="6"/><circle cx="324" cy="139" r="6"/><circle cx="300" cy="160" r="9"/><circle cx="276" cy="181" r="6"/><circle cx="324" cy="181" r="6"/></g>
+  <path d="M101 64h29c6 0 10 3 10 8v36h-29c-6 0-10-3-10-8V64Zm39 8c0-5 4-8 10-8h8v44h-18" fill="#EDF2EE" stroke="#153B39" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M112 78h15m-15 11h15" stroke="#245DE8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M444 67h53v36h-21l-12 9v-9h-20V67Z" fill="#EDF2EE" stroke="#153B39" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#245DE8"><circle cx="458" cy="85" r="3"/><circle cx="471" cy="85" r="3"/><circle cx="484" cy="85" r="3"/></g>
+  <rect x="105" y="209" width="46" height="52" rx="6" fill="#EDF2EE" stroke="#153B39" stroke-width="3"/>
+  <path d="M117 223h23m-23 11h23m-23 11h14" stroke="#245DE8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="471" cy="234" r="24" fill="#EDF2EE" stroke="#153B39" stroke-width="3"/>
+  <path d="m459 234 8 8 17-18" stroke="#245DE8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

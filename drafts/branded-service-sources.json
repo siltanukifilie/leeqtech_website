@@ -1,0 +1,17 @@
+[
+  {
+    "id": "development",
+    "source": "/home/sitanu/.codex/generated_images/01a145a1-637a-7a82-90b0-001e6784df79/exec-3dce64a2-de65-460e-a1c7-76516e0e2864.png",
+    "destination": "public/assets/photos/services/development-v2.webp"
+  },
+  {
+    "id": "ai",
+    "source": "/home/sitanu/.codex/generated_images/01a145a1-637a-7a82-90b0-001e6784df79/exec-ba486ce6-58b4-419e-87e8-fb8ce09f0100.png",
+    "destination": "public/assets/photos/services/ai-v2.webp"
+  },
+  {
+    "id": "automation",
+    "source": "/home/sitanu/.codex/generated_images/01a145a1-637a-7a82-90b0-001e6784df79/exec-e2228459-67a5-4290-afb4-935bd73b1f31.png",
+    "destination": "public/assets/photos/services/automation-v2.webp"
+  }
+]

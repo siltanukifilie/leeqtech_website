@@ -3,6 +3,6 @@
   "name": "leeqtech-website",
   "compatibility_date": "2026-10-16",
   "assets": {
-    "directory": "./dist"
+    "directory": "./out"
   }
 }

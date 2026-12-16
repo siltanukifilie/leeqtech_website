@@ -1,0 +1,8 @@
+{
+  "tool": "Built-in image generation",
+  "prompt": "Use case: precise-object-edit.\nAsset type: photograph for the LeeqTech Consulting service.\nImage 1 is the edit target. Image 2 is the approved LeeQ wordmark reference only.\nAdd ONE small, tasteful LeeQ embroidered wordmark to the central young Rwandan male consultant's dark teal suit jacket, on his left upper chest (viewer-right), above the paper and just beside the lapel. Keep it modest: approximately 60 pixels wide in this 1536-pixel-wide photograph, like discreet company tailoring, not a large sponsor logo. Match the reference wordmark's exact shapes: \"Lee\" followed by the distinctive Q on the RIGHT; adapt the Lee letters to warm cream and use vivid brand blue for Q. Do not include the reference image's white background or any separate badge rectangle. The embroidery should follow the suit fabric, perspective, texture and soft natural lighting.\nChange ONLY this small embroidered branding area. Preserve all three fictional people's faces and identities exactly, their age, skin tones, expressions, hair, eyes, teeth, hands, poses, all clothing, the paper, office furniture, plants, wood wall, glass partitions, Kigali view, camera framing and photo quality. No new signs, props, text overlays, watermarks or other logos. Keep the entire 1536x1024 landscape photograph.",
+  "referenced_image_paths": [
+    "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/photos/services/consulting-v2.webp",
+    "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/leeq-wordmark-right-q.png"
+  ]
+}

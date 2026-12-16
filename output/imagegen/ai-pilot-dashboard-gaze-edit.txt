@@ -1,0 +1,4 @@
+Tool mode: built-in image_gen, edit.
+Edit target: public/assets/photos/blog-ai-human-photo.png
+Final asset: public/assets/photos/blog-ai-dashboard-gaze.png
+Adjust only the seated man's head and eyes so he is naturally turned toward and looking at the large dashboard monitor on the right. Preserve his identity, hair, glasses, clothing, shoulders, hand on chin, body position and realistic proportions. Preserve the woman, office, city view, laptop, cup, desk card, monitor graphics and every LeeQ logo. Do not add text or modify objects outside the man's head and eye direction.

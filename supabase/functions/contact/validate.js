@@ -1,4 +1,4 @@
-export const services = ['Consulting','Training','AI technology','Data engineering','IT solutions','Automation','Not sure yet'];
+export const services = ['Consulting','Development','AI technology','Data engineering','IT solutions','Automation','Not sure yet'];
 export function validateEnquiry(body) {
  if(!body || typeof body !== 'object' || Array.isArray(body)) return null;
  const text=(key,max,min=0)=>typeof body[key]==='string' && body[key].trim().length>=min && body[key].trim().length<=max ? body[key].trim() : null;

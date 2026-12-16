@@ -1,0 +1,49 @@
+/* LeeQ service stories: a distinct visual for each kind of work. */
+header .brand{background:transparent;padding:0}
+header .brand-image{width:212px;height:70px;margin-left:-32px;mix-blend-mode:multiply}
+.hero{background:radial-gradient(ellipse at 8% 28%,#edf2ee 0,transparent 50%),radial-gradient(ellipse at 92% 8%,#245de810 0,transparent 46%),var(--brand-cream)}
+.hero-inner{gap:64px;padding-top:54px;padding-bottom:56px}
+.hero-inner::before{display:none}
+.hero-copy{position:relative}
+.hero-copy::before{content:"";display:block;width:58px;height:4px;border-radius:4px;background:var(--brand-blue);margin-bottom:27px}
+.hero h1{font-size:clamp(44px,4.8vw,69px);letter-spacing:-2.5px}
+.hero .intro{max-width:460px}
+.hero-copy>.eyebrow{background:var(--brand-surface)}
+.people-scene{transform:none}
+.service-carousel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;min-height:32px;color:var(--brand-muted)}
+.service-carousel-heading>span{font-size:10px;letter-spacing:2px;font-weight:600}
+.service-carousel .photo-rotation{position:static;padding:6px 12px;border-color:var(--brand-line);background:transparent;font-size:11px;min-height:32px}
+.service-carousel .photo-stage{height:560px;border-radius:28px;border:1px solid #153b3924;box-shadow:0 22px 54px -30px #153b3950;background:var(--brand-teal)}
+.service-slide{--slide-ink:var(--brand-cream);--slide-secondary:#e2ece8;color:var(--slide-ink);background:var(--brand-teal)}
+#service-slide-consulting{background:radial-gradient(ellipse at 85% 4%,#34706b 0,transparent 66%),#153b39}
+#service-slide-development{--slide-ink:#153b39;--slide-secondary:#536864;background:radial-gradient(ellipse at 8% 10%,#dce5ff 0,transparent 65%),#edf2ee}
+#service-slide-ai{background:radial-gradient(ellipse at 95% 15%,#5e85f1 0,transparent 66%),#245de8}
+#service-slide-data{--slide-ink:#153b39;--slide-secondary:#536864;background:radial-gradient(ellipse at 80% 0%,#d3e4df 0,transparent 68%),#faf7f0}
+#service-slide-it{background:radial-gradient(ellipse at 10% 10%,#327b75 0,transparent 66%),#153b39}
+#service-slide-automation{background:radial-gradient(ellipse at 88% 4%,#245de8 0,transparent 72%),#153b39}
+.service-slide::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fffdf82e .8px,transparent .8px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 65%);pointer-events:none}
+.service-slide-photo{position:absolute;top:76px;left:4%;width:92%;height:242px;object-fit:contain;animation:service-art-drift 5s ease-in-out infinite;animation-play-state:paused}
+.service-slide.is-active .service-slide-photo{animation-play-state:running}
+.service-carousel .photo-shade{display:none}
+.service-carousel .photo-caption{left:30px;right:30px;bottom:28px;color:var(--slide-ink)}
+.service-carousel .photo-caption>span{color:var(--slide-secondary);font-size:10px;letter-spacing:1.7px;font-weight:600}
+.service-carousel .photo-caption h3{color:var(--slide-ink);font-size:32px;line-height:1.13;margin-top:12px;max-width:440px}
+.service-carousel .photo-caption p{color:var(--slide-secondary);font-size:14px;line-height:1.65;margin:12px 0 8px;max-width:380px}
+.service-carousel .photo-caption a{color:var(--slide-ink);font-size:13px}
+.service-carousel .photo-caption a:focus-visible{outline-color:var(--slide-ink)}
+.slide-logo{position:absolute;z-index:3;top:20px;left:24px;width:112px;height:40px;overflow:hidden;background:var(--brand-surface);border-radius:10px;pointer-events:none}
+.slide-logo img{position:absolute;width:170px;height:56.67px;max-width:none;left:-29px;top:-8px;object-fit:contain;mix-blend-mode:multiply}
+.service-carousel .photo-tag{top:23px;right:24px;background:var(--brand-surface);padding:5px 11px;border:1px solid #153b3912}
+.service-carousel .photo-count{border:0;padding:0;font-size:10px;letter-spacing:1px}
+.service-carousel .photo-controls{gap:7px;margin-top:13px}
+.service-carousel .photo-controls button{min-height:48px;padding:11px 10px;font-size:12px;border-radius:9px;background:#fffdf8b3}
+.service-carousel .photo-controls button[aria-pressed=true]{background:var(--brand-teal);color:var(--brand-cream)}
+.hero-strip{border-top:1px solid #153b3917;background:var(--brand-soft)}
+.hero-strip p{color:var(--brand-teal)}
+.hero-strip p b{color:var(--brand-blue)}
+@keyframes service-art-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.motion-paused .service-slide-photo{animation:none}
+@media(max-width:1100px){.hero-inner{gap:30px}.hero h1{font-size:54px}.service-carousel .photo-caption h3{font-size:29px}.service-carousel .photo-caption{left:24px;right:24px}.service-carousel .photo-controls button{padding:11px 7px;font-size:11px;gap:5px}}
+@media(max-width:760px){header .brand-image{width:200px;height:66px;margin-left:-30px}.hero-inner{padding-top:36px;gap:36px}.hero h1{font-size:clamp(43px,9vw,64px)}.hero-copy::before{margin-bottom:20px;width:42px;height:3px}.service-carousel{max-width:580px;width:100%;margin:auto}.service-carousel .photo-stage{height:535px}.service-slide-photo{top:70px;height:240px}.service-carousel .photo-caption h3{font-size:32px}.service-carousel .photo-controls button{font-size:12px;padding:11px 9px}}
+@media(max-width:440px){.hero h1{letter-spacing:-1.8px}.service-carousel .photo-stage{height:520px}.service-slide-photo{top:76px;height:213px;left:2%;width:96%}.service-carousel .photo-caption{left:22px;right:22px;bottom:23px}.service-carousel .photo-caption h3{font-size:28px}.service-carousel .photo-caption p{font-size:13px}.service-carousel .photo-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.slide-logo{left:21px}.service-carousel .photo-tag{right:21px}.hero-strip p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.service-slide-photo{animation:none}}

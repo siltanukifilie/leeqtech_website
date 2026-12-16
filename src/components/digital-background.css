@@ -1,0 +1,223 @@
+body {
+  isolation: isolate;
+}
+
+.digital-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  transform: translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0);
+  transition: transform 0.35s ease-out;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.digital-background::before {
+  position: absolute;
+  inset: -15%;
+  content: '';
+  background:
+    radial-gradient(circle at 12% 22%, rgb(36 93 232 / 9%), transparent 24%),
+    radial-gradient(circle at 88% 68%, rgb(21 59 57 / 8%), transparent 28%);
+  opacity: 0.7;
+}
+
+.digital-background > svg {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  overflow: visible;
+  opacity: 0.85;
+}
+
+.digital-background .digital-network--left {
+  top: clamp(70px, 12vh, 150px);
+  left: -185px;
+  width: clamp(360px, 38vw, 560px);
+  mask-image: linear-gradient(90deg, #000 40%, rgb(0 0 0 / 70%) 72%, transparent);
+}
+
+.digital-background .digital-network--right {
+  top: -100px;
+  right: -190px;
+  width: clamp(360px, 36vw, 540px);
+  mask-image: linear-gradient(270deg, #000 40%, rgb(0 0 0 / 70%) 72%, transparent);
+}
+
+.digital-background .digital-links {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.25;
+  stroke-opacity: 0.27;
+  stroke-dasharray: 7 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px rgb(36 93 232 / 22%));
+}
+
+.digital-background .digital-node {
+  fill: var(--teal);
+  fill-opacity: 0.58;
+  stroke: var(--white);
+  stroke-width: 1.25;
+}
+
+.digital-background .digital-node--accent {
+  fill: var(--blue);
+  fill-opacity: 0.82;
+  stroke: var(--blue);
+  filter: drop-shadow(0 0 4px rgb(36 93 232 / 45%));
+}
+
+.digital-background .digital-halo {
+  fill: var(--blue);
+  fill-opacity: 0.035;
+  stroke: var(--blue);
+  stroke-width: 1;
+  stroke-opacity: 0.12;
+}
+
+.digital-background .digital-signal {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 4 28;
+  opacity: 0.72;
+  filter: drop-shadow(0 0 3px rgb(36 93 232 / 58%));
+}
+
+.digital-background .digital-links :is(path, line, polyline),
+.digital-background .digital-node,
+.digital-background .digital-halo,
+.digital-background .digital-signal {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 700px) {
+  .digital-background > svg {
+    opacity: 0.65;
+  }
+
+  .digital-background .digital-network--left {
+    top: 110px;
+    left: -205px;
+    width: 310px;
+  }
+
+  .digital-background .digital-network--right {
+    top: 280px;
+    right: -205px;
+    width: 310px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .digital-background .digital-network--left {
+    animation: digital-network-drift-left 3.6s ease-in-out infinite alternate;
+  }
+
+  .digital-background .digital-network--right {
+    animation: digital-network-drift-right 4.2s ease-in-out infinite alternate;
+  }
+
+  .digital-background .digital-signal {
+    animation: digital-signal-flow 1.6s linear infinite;
+  }
+
+  .digital-background .digital-signal--1 {
+    animation-delay: -400ms;
+  }
+
+  .digital-background .digital-signal--2 {
+    animation-duration: 1.3s;
+    animation-delay: -900ms;
+    animation-direction: reverse;
+  }
+
+  .digital-background .digital-signal--3 {
+    animation-duration: 1.9s;
+    animation-delay: -1.2s;
+  }
+
+  .digital-background .digital-signal--4 {
+    animation-duration: 1.5s;
+    animation-delay: -700ms;
+    animation-direction: reverse;
+  }
+
+  .digital-background .digital-signal--5 {
+    animation-duration: 2.2s;
+    animation-delay: -1.6s;
+  }
+
+  .digital-background .digital-halo {
+    animation: digital-halo-pulse 1.8s ease-in-out infinite alternate;
+  }
+
+  .digital-background
+    :is(.digital-network--left, .digital-network--right, .digital-signal, .digital-halo) {
+    animation-play-state: paused;
+  }
+
+  .digital-background[data-motion='running']
+    :is(.digital-network--left, .digital-network--right, .digital-signal, .digital-halo) {
+    animation-play-state: running;
+  }
+
+  @keyframes digital-network-drift-left {
+    from {
+      transform: translate3d(0, -12px, 0);
+    }
+    to {
+      transform: translate3d(10px, 12px, 0);
+    }
+  }
+
+  @keyframes digital-network-drift-right {
+    from {
+      transform: translate3d(8px, 12px, 0);
+    }
+    to {
+      transform: translate3d(-4px, -12px, 0);
+    }
+  }
+
+  @keyframes digital-signal-flow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -360;
+    }
+  }
+
+  @keyframes digital-halo-pulse {
+    from {
+      opacity: 0.45;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digital-background {
+    transform: none;
+    transition: none;
+  }
+  .digital-background
+    :is(.digital-network--left, .digital-network--right, .digital-signal, .digital-halo) {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active), print {
+  .digital-background {
+    display: none;
+  }
+}

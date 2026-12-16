@@ -1,0 +1,4 @@
+Tool mode: built-in image_gen, edit.
+Edit target: public/assets/photos/blog-ai-visual-pilot.png
+Final asset: public/assets/photos/blog-ai-human-pilot.png
+Replace only the two illustrated people inside the monitor with realistic photographic African business professional portraits. Keep their card positions, speech bubble, document check, central neural brain, arrows, review card, monitor perspective and screen boundaries. Preserve the real people, scene, lighting, all LeeQ branding and every object outside the monitor. Do not add text.

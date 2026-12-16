@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none">
+  <title>A connected automation workflow</title>
+  <desc>A document, processing step, review, and completed task connect in a continuous workflow.</desc>
+  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#153B39" flood-opacity=".1"/></filter></defs>
+  <rect x="120" y="71" width="360" height="178" rx="59" stroke="#FAF7F0" stroke-width="15"/>
+  <rect x="120" y="71" width="360" height="178" rx="59" stroke="#245DE8" stroke-width="4"/>
+  <g filter="url(#shadow)">
+    <rect x="97" y="32" width="92" height="92" rx="25" fill="#FFFDF8"/>
+    <rect x="411" y="32" width="92" height="92" rx="25" fill="#FFFDF8"/>
+    <rect x="411" y="196" width="92" height="92" rx="25" fill="#FFFDF8"/>
+    <rect x="97" y="196" width="92" height="92" rx="25" fill="#FFFDF8"/>
+  </g>
+  <rect x="122" y="52" width="42" height="54" rx="7" fill="#EDF2EE" stroke="#153B39" stroke-width="3"/>
+  <path d="M133 66h20m-20 12h20m-20 12h12" stroke="#245DE8" stroke-width="3" stroke-linecap="round"/>
+  <path d="m452 51 10 0 3 10 9 5 10-2 5 9-7 8v10l7 8-5 9-10-2-9 5-3 10h-10l-3-10-9-5-10 2-5-9 7-8V81l-7-8 5-9 10 2 9-5 3-10Z" transform="translate(0 -8) scale(1 .94)" fill="#EDF2EE" stroke="#153B39" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="457" cy="77" r="12" fill="#245DE8"/>
+  <circle cx="457" cy="242" r="25" fill="#245DE8"/>
+  <path d="m444 242 9 9 18-19" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="119" y="217" width="48" height="50" rx="8" fill="#EDF2EE" stroke="#153B39" stroke-width="3"/>
+  <path d="m128 231 4 4 7-8m-11 22 4 4 7-8" stroke="#245DE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M147 231h10m-10 18h10" stroke="#153B39" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="300" cy="71" r="9" fill="#245DE8" stroke="#FFFDF8" stroke-width="4"/>
+  <circle cx="480" cy="160" r="9" fill="#245DE8" stroke="#FFFDF8" stroke-width="4"/>
+  <circle cx="300" cy="249" r="9" fill="#245DE8" stroke="#FFFDF8" stroke-width="4"/>
+  <circle cx="120" cy="160" r="9" fill="#245DE8" stroke="#FFFDF8" stroke-width="4"/>
+  <rect x="217" y="132" width="166" height="56" rx="28" fill="#FAF7F0"/>
+  <text x="300" y="167" fill="#153B39" font-family="Arial, sans-serif" font-size="20" font-weight="600" text-anchor="middle">Workflow</text>
+</svg>

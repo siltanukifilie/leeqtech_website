@@ -1,0 +1,51 @@
+/* A lightweight, layered Africa map in the LeeqTech palette. */
+.connected-africa{margin-top:64px;padding:48px 40px 32px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:36px;background:var(--brand-cream);border:1px solid var(--brand-line);border-radius:28px;overflow:hidden}
+.connected-africa .map-story{padding-top:16px;min-width:0}
+.connected-africa .eyebrow{display:flex;gap:9px;align-items:center;color:var(--brand-teal);font-size:10px;letter-spacing:1.7px;margin-bottom:25px}
+.map-heading-dot{width:7px;height:7px;border-radius:50%;background:var(--brand-blue);box-shadow:0 0 0 4px #245de810}
+.connected-africa h2{font-size:clamp(30px,3.15vw,43px);letter-spacing:-1.5px;line-height:1.12}
+.connected-africa h2 em{color:var(--brand-blue)}
+.connected-africa .map-intro{max-width:390px;font-size:15px;line-height:1.8;color:var(--brand-muted);margin:24px 0 28px}
+.map-city-detail{border-left:3px solid var(--brand-blue);padding:4px 0 4px 20px;min-height:172px;max-width:390px}
+.map-detail-kicker{display:block;font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--brand-muted)}
+.connected-africa .map-city-detail h3{font-size:28px;color:var(--brand-teal);letter-spacing:-.6px;margin:10px 0}
+.connected-africa .map-city-detail p{font-size:14px;line-height:1.75;color:var(--brand-muted);margin:0}
+.map-city-picker{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.map-city-button{min-height:42px;padding:9px 13px;border:1px solid var(--brand-line);border-radius:30px;background:var(--brand-surface);color:var(--brand-teal);font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.map-city-button:hover{border-color:var(--brand-blue)}
+.map-city-button[aria-pressed=true]{background:var(--brand-teal);color:var(--brand-cream);border-color:var(--brand-teal)}
+.map-button-dot{width:5px;height:5px;flex-shrink:0;border-radius:50%;background:var(--brand-blue)}
+.map-city-button[aria-pressed=true] .map-button-dot{background:#b7caff}
+.map-experience{min-width:0;align-self:center}
+.map-toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brand-line);padding-bottom:14px}
+.map-view-label{font-size:9px;letter-spacing:1.5px;color:var(--brand-muted);font-weight:600}
+.map-toolbar>div{display:flex;gap:5px}
+.map-toolbar button{font:500 11px Inter,sans-serif;cursor:pointer;border:1px solid var(--brand-line);border-radius:8px;background:var(--brand-surface);padding:9px 11px;white-space:nowrap;color:var(--brand-teal);min-height:36px}
+.map-toolbar #map-depth[aria-pressed=true]{background:var(--brand-soft);border-color:#a7bbb3}
+.map-stage{perspective:1000px;position:relative;touch-action:pan-y pinch-zoom;max-width:620px;margin:14px auto 0}
+.map-plane{--map-rx:12deg;--map-ry:-9deg;--map-rz:-2deg;transform:rotateX(var(--map-rx)) rotateY(var(--map-ry)) rotateZ(var(--map-rz));transform-style:flat;transform-origin:50% 50%;transition:transform .3s ease-out}
+.map-stage.is-flat .map-plane{transform:none}
+.africa-network{display:block;width:100%;height:auto;overflow:visible}
+.map-connection{fill:none;stroke:#5485ff;stroke-width:1.5;opacity:.65;transition:opacity .2s,stroke-width .2s}
+.map-signal{fill:none;stroke:#b3caff;stroke-width:2;stroke-dasharray:3 35;opacity:.9;animation:map-flow 12s linear infinite;pointer-events:none}
+.map-connection.is-selected{stroke:#80a3ff;stroke-width:2.5;opacity:1}
+.map-connection.is-muted,.map-signal.is-muted{opacity:.14}
+.map-city{cursor:pointer}
+.city-halo{fill:#245de8;opacity:.2;stroke:#8badff;stroke-width:.7}
+.city-dot{fill:#245de8;stroke:#faf7f0;stroke-width:1.5}
+.city-core{fill:#faf7f0}
+.map-city.is-selected .city-halo{opacity:.5;animation:map-pulse 3s ease-in-out infinite}
+.map-city.is-selected .city-dot{stroke-width:2;fill:#739aff}
+.map-city-label{font-family:Inter,sans-serif;font-size:10px;font-weight:600;fill:#fffdf8;paint-order:stroke;stroke:#153b39;stroke-width:3;stroke-linejoin:round;pointer-events:none}
+.map-caption{display:flex;flex-direction:column;gap:7px;text-align:center;margin-top:9px;font-size:11px;line-height:1.5;color:var(--brand-muted)}
+.map-caption span:last-child{font-size:10px;opacity:.85}
+@keyframes map-flow{to{stroke-dashoffset:-190}}
+@keyframes map-pulse{50%{opacity:.18;stroke-width:2}}
+body.motion-paused .map-plane{transform:none;transition:none}
+body.motion-paused .map-signal,body.motion-paused .city-halo{animation:none}
+@media(max-width:1050px){.connected-africa{padding:32px 24px;gap:20px}.map-view-label{display:none}.map-toolbar{justify-content:flex-end}.connected-africa .map-city-detail{min-height:190px}}
+@media(max-width:760px){.connected-africa{grid-template-columns:1fr;gap:32px;padding:30px 20px 22px;margin-top:40px}.connected-africa .map-story{padding-top:0}.connected-africa .map-intro{max-width:none}.connected-africa .map-city-detail{max-width:none;min-height:140px}.map-city-picker{margin:20px 0}.map-view-label{display:block}.map-toolbar{justify-content:space-between}.map-stage{max-width:520px}.map-city-button{min-height:44px}.map-toolbar button{min-height:44px}.connected-africa h2{font-size:36px}.map-caption{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.map-plane{transform:none;transition:none}.map-signal,.map-city.is-selected .city-halo{animation:none}.map-city-button,.map-connection{transition:none}}
+
+.vision-map-link{display:inline-block;margin-top:16px;color:var(--brand-cream);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.map-toolbar button:disabled{cursor:default;opacity:.65}

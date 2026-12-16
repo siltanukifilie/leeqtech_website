@@ -1,0 +1,4 @@
+Tool mode: built-in image_gen, edit.
+Edit target: public/assets/photos/blog-ai-human-pilot.png
+Final asset: public/assets/photos/blog-ai-human-photo.png
+Create a more human, natural documentary photograph with authentic facial anatomy, natural skin texture, subtle asymmetry, realistic eyes and hair, candid expressions, believable hands and proportions, soft window light and photographic depth of field. Preserve the two African professionals, office scene, Kigali view, monitor workflow, laptop, cup, desk card, all LeeQ logos and the 3:2 framing. Avoid glossy AI-generated or cartoon styling. Do not add text or change the setting.

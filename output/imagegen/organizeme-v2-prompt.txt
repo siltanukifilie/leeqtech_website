@@ -1,0 +1,8 @@
+Mode: Built-in image_gen tool, image edit using referenced_image_paths (no CLI).
+Reference: public/assets/products/organizeme.png
+
+Edit the provided existing 1536x1024 landscape marketing image with one precise change only: replace the large heading "Organizeme" with the exact brand spelling "OrganizeMe", capital O and capital M, all other letters lowercase. The exact required title is O-r-g-a-n-i-z-e-M-e, one word: "OrganizeMe".
+
+Preserve the current heading's deep-teal color, bold contemporary type style, size, upper-center placement and visual balance as closely as possible; adjust only the letter M and any minimal spacing needed. Preserve the tagline exactly as it currently reads: "Everything in its place."
+
+Do not redesign or modify anything else. Keep the original composition, 3:2 aspect ratio and 1536x1024 dimensions, warm cream background, exact existing teal/blue/cream palette, laptop and its screen contents, floating folder/link/bookmark/note/calendar objects, plants, window, tabletop, woven mat, mug, books, materials, depth, lighting and shadows. No added text, logos, objects, or watermarks. This is a typography correction of the supplied image, not a new scene.

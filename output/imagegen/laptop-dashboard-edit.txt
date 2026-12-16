@@ -1,0 +1,11 @@
+Tool: Built-in image generation editor
+Output: public/assets/photos/blog-data-foundations.png
+
+Use case: precise-object-edit.
+Asset type: LeeQ website Data Engineering article photograph.
+Input image: edit target.
+Primary request: correct ONLY the foreground laptop display so the dashboard looks naturally displayed inside a real laptop screen.
+
+The current dashboard looks printed across the silver laptop lid and has no realistic screen bezel. Replace that display area with a realistic inset glass LCD screen bounded on all four sides by a slim dark bezel inside the existing silver laptop casing. Keep the same laptop size, physical orientation, keyboard, trackpad, base, hinge and perspective. Fit the complete blue/teal analytics dashboard (bar chart, donut chart and table) neatly inside the actual glass screen with comfortable inner margins. Project every dashboard element consistently onto the angled rectangular screen plane, with straight edges, correct perspective, subtle realistic glass reflections and no content spilling onto the frame. Add a small LeeQ wordmark on the lower silver bezel below the screen, navy Lee and bright blue Q, rather than a large logo floating on the display. Keep this logo crisp and understated.
+
+Preserve the people, faces, expressions, hands, clothing, large desktop monitor and its dashboard, plants, room, windows, stationery, desk, notebook, mug, camera viewpoint, 3:2 composition, colors and lighting. Do not change anything outside the laptop display and its bezel. No extra objects, people, captions or watermark.

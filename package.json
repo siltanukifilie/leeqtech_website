@@ -1,1 +1,27 @@
-{"name":"leeqtech-website","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node server.mjs","build":"node build.mjs","test":"node --test"}}
+{
+  "name": "leeqtech-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 4173",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.js",
+    "check:export": "node scripts/check-export.mjs",
+    "format": "prettier --write src next.config.ts tsconfig.json"
+  },
+  "dependencies": {
+    "lucide-react": "1.92.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2"
+  }
+}

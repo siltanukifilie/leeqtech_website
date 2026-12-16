@@ -1,0 +1,10 @@
+Tool mode: built-in image_gen, edit.
+Edit target: public/assets/photos/blog-ai-pilot.png
+Final asset: public/assets/photos/blog-ai-visual-pilot.png
+
+Use case: precise-object-edit.
+Edit target: the attached LeeQ blog photograph. Replace ONLY the contents of the large desktop monitor with an elegant visual illustration explaining a first business AI pilot. The user wants images instead of text.
+Create a clean, premium, icon-only visual story on the screen: a customer avatar with an empty question/conversation bubble, a small collection of trusted documents/book with an approval check, a prominent blue neural-brain or intelligent chip illustration with connected nodes, then a human avatar reviewing a reply with a checkmark. Connect these four stages with clear curved directional arrows. Use large polished softly dimensional illustrations, rounded panels and generous breathing room; cream background, dark teal and LeeQ electric blue accents. Make the central intelligence illustration instantly recognizable and visually prominent. Show the document collection feeding the intelligent assistant and the reply going to a human reviewer.
+Remove ALL existing screen headings, sentences, labels, words, letters, numbers, pseudo-text, metrics and text buttons. Do not write 'AI' on screen; depict it with a brain/neural-chip symbol. No generic charts or financial dashboard.
+Keep the result naturally displayed inside the existing monitor with accurate perspective, screen boundaries and realistic screen light. Preserve the monitor frame and its small LeeQ bezel logo.
+Strict invariants: keep the exact same people, faces, expressions, poses, hands, clothing, desk, laptop, cup, plants, books, background, lighting, framing and photographic realism. Preserve the LeeQ wordmarks on the laptop, cup and desk card; preserve the direct-on-metal laptop logo with NO white sticker behind it. Do not add any new objects outside the screen. Keep 3:2 landscape composition.

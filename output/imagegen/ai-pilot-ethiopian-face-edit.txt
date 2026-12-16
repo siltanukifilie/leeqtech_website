@@ -1,0 +1,4 @@
+Tool mode: built-in image_gen, edit.
+Edit target: public/assets/photos/blog-ai-black-face-realistic.png
+Final asset: public/assets/photos/blog-ai-ethiopian.png
+Give the seated man authentic Ethiopian/East African facial features and a warm deep brown complexion with natural texture, while keeping his candid dashboard-facing profile, identity, glasses, hair, clothing and pose. Preserve the woman, office, city view, monitor workflow, laptop, cup, desk card, every LeeQ logo, 3:2 composition and all other objects. Avoid caricature, stereotype or artificial retouching.

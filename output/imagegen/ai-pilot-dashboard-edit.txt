@@ -1,0 +1,19 @@
+Tool: Built-in image generation editor
+Output: public/assets/photos/blog-ai-pilot.png
+Responsive variants: blog-ai-pilot-768.webp, blog-ai-pilot-1152.webp, blog-ai-pilot-1536.webp
+
+Use case: precise-object-edit.
+Asset type: LeeQ website article photograph for "Where should your business start with AI?".
+Input image: edit target. Change ONLY the content displayed on the large desktop monitor at the right.
+
+Replace every generic analytics chart, database diagram and table on this monitor with a polished, clearly recognizable BUSINESS AI PILOT DASHBOARD. It must communicate starting with one real business problem, using trusted knowledge, producing an AI draft, and having a person review it.
+
+Dashboard design:
+- Keep all screen content inside the existing monitor bezel and match its perspective precisely. Use a warm white interface, deep teal typography, rounded cards, bright LeeQ blue accents and generous space.
+- At the top, use a large, very legible heading exactly "START WITH AI", with a smaller subtitle "One problem. One pilot."
+- Below, a prominent business problem card titled "Customer questions" with a speech bubble displaying the example question "What are your opening hours?"
+- The central visual is a simple four-stage flow with large clear icons linked by arrows: a question bubble ("Business problem"), document cards ("Approved FAQs"), a prominent blue tile with large letters "AI" and small sparkle symbol ("AI draft reply"), and a person with a checkmark ("Human review"). Make the blue AI tile a strong visual focus that remains recognizable in a small website thumbnail.
+- At the bottom, a compact review panel says "Draft ready for review" and has a rounded blue button "Review draft". A small status badge reads "Pilot".
+- Use the exact short text requested above; avoid tiny dummy text, graphs, bar charts, percentages, performance claims, robots, science-fiction elements or database cylinders. This is a practical first AI workflow, not data analytics.
+
+Keep EVERYTHING outside the monitor's screen content unchanged: the two professionals, their faces and hands, their clothes and poses, office, city, plants, camera angle, lighting, laptop and its LeeQ wordmark directly on the metal without a white sticker, the LeeQ branded cup, monitor bezel logo and the LeeQ tent card. Preserve the 3:2 full photographic composition and realistic screen reflections. No new objects or watermark.

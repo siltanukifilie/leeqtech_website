@@ -1,0 +1,29 @@
+{
+  "tool": "Built-in image generation",
+  "jobs": [
+    {
+      "id": "development",
+      "prompt": "Use case: precise-object-edit, photorealistic-natural. Image 1 is the photograph to edit. Image 2 is the approved LeeQ wordmark reference, NOT a white rectangle to paste. Match its exact wordmark letter shapes (Lee and the distinctive Q at the RIGHT); adapt the Lee letters to warm cream on dark material and keep the Q vivid brand blue. No symbol to the left. All added branding must look physically present with realistic texture, scale, perspective, folds, shadows and lighting. Do not add a digital watermark or caption. Preserve the same fictional African people's individual faces, age, skin tones, hairstyles, natural expressions, anatomically correct hands, poses, activity, cameras, furniture, setting and 3:2 landscape composition. Keep natural detailed skin, realistic eyes and teeth. Deliver one complete 1536x1024 photograph. Change only the clothing branding: replace the male developer's charcoal button-up shirt with a high-quality deep teal (#153B39) crew-neck T-shirt carrying a modest but clearly readable LeeQ chest wordmark. Place it high on the chest so the laptop and his arm do not obscure all of it. Keep the female developer's blue overshirt open and add a smaller dark-teal-and-blue LeeQ wordmark to the visible cream T-shirt underneath. Avoid oversized promotional graphics; they should look like tasteful technology company apparel in the existing bright app-development studio. Keep the brick-and-window background unchanged.",
+      "referenced_image_paths": [
+        "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/photos/services/development-v1.webp",
+        "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/leeq-wordmark-right-q.png"
+      ]
+    },
+    {
+      "id": "ai",
+      "prompt": "Use case: precise-object-edit, photorealistic-natural. Image 1 is the photograph to edit. Image 2 is the approved LeeQ wordmark reference, NOT a white rectangle to paste. Match its exact wordmark letter shapes (Lee and the distinctive Q at the RIGHT); adapt the Lee letters to warm cream on dark material and keep the Q vivid brand blue. No symbol to the left. All added branding must look physically present with realistic texture, scale, perspective, folds, shadows and lighting. Do not add a digital watermark or caption. Preserve the same fictional African people's individual faces, age, skin tones, hairstyles, natural expressions, anatomically correct hands, poses, activity, cameras, furniture, setting and 3:2 landscape composition. Keep natural detailed skin, realistic eyes and teeth. Deliver one complete 1536x1024 photograph. Change only the BACKGROUND: add a professional physical LeeQ wall sign mounted on the teal acoustic-panel wall in the upper central area behind/between the researchers, without covering either person's face. Warm cream Lee letters and the vivid blue stylized Q from Image 2, dimensional individual letters with subtle natural cast shadows and no signboard rectangle. Medium size, tasteful and clearly readable as office branding, not a giant billboard. Position the sign with generous top padding in the upper third so it remains visible when this image is cropped into a wide website banner; keep it near the horizontal centre for mobile cropping. Keep both researchers' current clothing and everything else unchanged.",
+      "referenced_image_paths": [
+        "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/photos/services/ai-v1.webp",
+        "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/leeq-wordmark-right-q.png"
+      ]
+    },
+    {
+      "id": "automation",
+      "prompt": "Use case: precise-object-edit, photorealistic-natural. Image 1 is the photograph to edit. Image 2 is the approved LeeQ wordmark reference, NOT a white rectangle to paste. Match its exact wordmark letter shapes (Lee and the distinctive Q at the RIGHT); adapt the Lee letters to warm cream on dark material and keep the Q vivid brand blue. No symbol to the left. All added branding must look physically present with realistic texture, scale, perspective, folds, shadows and lighting. Do not add a digital watermark or caption. Preserve the same fictional African people's individual faces, age, skin tones, hairstyles, natural expressions, anatomically correct hands, poses, activity, cameras, furniture, setting and 3:2 landscape composition. Keep natural detailed skin, realistic eyes and teeth. Deliver one complete 1536x1024 photograph. Change only the male operator's headwear: add a well-fitted premium deep teal baseball cap with the approved LeeQ wordmark neatly embroidered on its FRONT in warm cream and vivid blue. The front branding must be clearly legible, correct spelling LeeQ, and large enough to read naturally, while still realistic. Keep the brim slightly raised so the man's eyes, eyebrows and facial expression remain fully visible. The cap follows his existing head angle with convincing seams, fabric and fit. Keep his face, pale olive overshirt, hands and tablet exactly as they are, and keep the female operator without a cap. Preserve the distribution-facility setting and all other objects unchanged.",
+      "referenced_image_paths": [
+        "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/photos/services/automation-v1.webp",
+        "/home/sitanu/.codex/.chatgpt-projects/g-p-6acfca1959a0819187df5df12a149254/leeqtech-website/public/assets/leeq-wordmark-right-q.png"
+      ]
+    }
+  ]
+}

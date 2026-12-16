@@ -1,0 +1,4 @@
+Tool mode: built-in image_gen, edit.
+Edit target: public/assets/photos/blog-ai-dashboard-gaze.png
+Final asset: public/assets/photos/blog-ai-black-face-realistic.png
+Make the seated man unmistakably a real Black African professional photographed by a documentary photographer. Use deep natural brown complexion, real skin pores, subtle blemishes, fine lines, slight asymmetry, natural eyes and hair, and soft uneven window light. Keep his candid three-quarter profile looking at the dashboard. Preserve the woman, office, monitor, laptop, cup, desk card, LeeQ logos, composition and all other objects exactly.

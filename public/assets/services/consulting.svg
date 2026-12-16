@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none">
+  <title>Discover, plan, and build</title>
+  <desc>Three connected milestones form a clear roadmap from discovery to delivery.</desc>
+  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#153B39" flood-opacity=".1"/></filter></defs>
+  <path d="M98 206C160 206 189 179 240 167S350 176 395 149 459 117 502 117" stroke="#FAF7F0" stroke-width="16" stroke-linecap="round"/>
+  <path d="M98 206C160 206 189 179 240 167S350 176 395 149 459 117 502 117" stroke="#245DE8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="190" cy="181" r="7" fill="#245DE8" stroke="#FFFDF8" stroke-width="4"/>
+  <circle cx="402" cy="145" r="7" fill="#245DE8" stroke="#FFFDF8" stroke-width="4"/>
+  <g filter="url(#shadow)">
+    <circle cx="102" cy="146" r="58" fill="#FFFDF8"/>
+    <circle cx="300" cy="105" r="58" fill="#FFFDF8"/>
+    <circle cx="498" cy="81" r="58" fill="#FFFDF8"/>
+  </g>
+  <circle cx="97" cy="139" r="22" fill="#EDF2EE" stroke="#153B39" stroke-width="4"/>
+  <path d="m113 155 18 18" stroke="#245DE8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M88 138c0-5 4-9 9-9" stroke="#245DE8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="278" y="75" width="43" height="57" rx="7" fill="#EDF2EE" stroke="#153B39" stroke-width="3"/>
+  <path d="M290 89h18M290 100h18M290 111h10" stroke="#245DE8" stroke-width="4" stroke-linecap="round"/>
+  <path d="m309 120 5 5 11-12" stroke="#153B39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="470" y="77" width="25" height="27" rx="5" fill="#EDF2EE" stroke="#153B39" stroke-width="3"/>
+  <rect x="501" y="77" width="25" height="27" rx="5" fill="#EDF2EE" stroke="#153B39" stroke-width="3"/>
+  <rect x="485" y="46" width="26" height="26" rx="5" fill="#245DE8"/>
+  <path d="M102 204v13M300 163v19M498 139v24" stroke="#153B39" stroke-width="3" stroke-linecap="round"/>
+  <rect x="37" y="223" width="130" height="45" rx="22.5" fill="#FAF7F0"/>
+  <rect x="244" y="188" width="112" height="45" rx="22.5" fill="#FAF7F0"/>
+  <rect x="442" y="169" width="112" height="45" rx="22.5" fill="#FAF7F0"/>
+  <g fill="#153B39" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><text x="102" y="252">Discover</text><text x="300" y="217">Plan</text><text x="498" y="198">Build</text></g>
+  <circle cx="223" cy="80" r="4" fill="#245DE8"/>
+  <circle cx="394" cy="240" r="5" fill="#EDF2EE"/>
+</svg>

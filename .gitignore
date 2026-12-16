@@ -40,3 +40,8 @@ node_modules/
 .wrangler/
 .dev.vars
 .dev.vars.*
+
+# Next.js generated files
+.next/
+out/
+*.tsbuildinfo
