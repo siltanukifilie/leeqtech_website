@@ -38,6 +38,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
+  const relatedArticles = articles.filter((item) => item.slug !== slug);
   return (
     <>
       <article className="article-page">
@@ -63,24 +64,46 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
             decoding="async"
           />
         </div>
-        <div className="article-body">
-          {article.sections.map((section) => (
-            <section key={section.heading}>
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+        <div className="article-reading container">
+          <aside className="article-overview" aria-label="Article overview">
+            <p className="eyebrow">In this guide</p>
+            <p className="article-takeaway">{article.description}</p>
+            <nav className="article-outline" aria-label="On this page">
+              {article.sections.map((section, index) => (
+                <a href={`#section-${index + 1}`} key={section.heading}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {section.heading}
+                </a>
               ))}
-            </section>
-          ))}
-          <div className="article-end">
-            <p>More from LeeqTech</p>
-            {articles
-              .filter((item) => item.slug !== slug)
-              .map((item) => (
-                <Link href={`/blog/${item.slug}/`} key={item.slug}>
-                  {item.title}
-                </Link>
-              ))}
+            </nav>
+          </aside>
+          <div className="article-body">
+            <p className="article-lede">
+              Good technology decisions start with a clear understanding of the work, the people
+              involved and the result you want to improve.
+            </p>
+            {article.sections.map((section, index) => (
+              <section id={`section-${index + 1}`} key={section.heading}>
+                <p className="article-step">Step {String(index + 1).padStart(2, '0')}</p>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </section>
+            ))}
+            <div className="article-end">
+              <p>Keep exploring</p>
+              <h2>More practical guidance from LeeqTech.</h2>
+              <div className="article-related">
+                {relatedArticles.map((item) => (
+                  <Link href={`/blog/${item.slug}/`} key={item.slug}>
+                    <span>{item.category}</span>
+                    <strong>{item.title}</strong>
+                    <em>Read article</em>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </article>
