@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import ContactForm from './ContactForm';
-import { Mail, MessageCircle, MapPin, Phone } from 'lucide-react';
+import { Contacts } from './Company';
+import { company } from '@/config/company';
+import { MessageCircle } from 'lucide-react';
 
 export default function ContactPage() {
   const [service, setService] = useState<string>();
@@ -17,17 +19,14 @@ export default function ContactPage() {
         <div className="contact-intro">
           <p className="eyebrow">Let’s make it happen</p>
           <h1>
-            Have an idea?
+            Get in touch.
             <br />
-            <span>Let’s build it.</span>
+            <span>Let’s talk.</span>
           </h1>
           <p className="large-copy">Tell us what’s on your mind.</p>
-          <p>
-            Whether you’re starting something new or improving what you have, we’ll help you explore
-            the next step.
-          </p>
+          <p>Request a Guad Books demo, ask about our other products or discuss a project.</p>
           <a
-            href="https://wa.me/250792468682?text=Hello%20LeeqTech%2C%20I%27d%20like%20to%20discuss%20a%20project."
+            href={company.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="button button-primary whatsapp-button"
@@ -35,22 +34,13 @@ export default function ContactPage() {
             <MessageCircle size={18} aria-hidden="true" />
             Chat on WhatsApp
           </a>
-          <div className="contact-details">
-            <a className="contact-detail" href="tel:+250792468681">
-              <Phone size={16} aria-hidden="true" />
-              +250 792 468 681
-            </a>
-            <a className="contact-detail" href="mailto:info@leeqtech.com">
-              <Mail size={16} aria-hidden="true" />
-              info@leeqtech.com
-            </a>
-            <div className="contact-detail">
-              <MapPin size={17} aria-hidden="true" />
-              Nyarugage, Kigali
-            </div>
-          </div>
+          <Contacts />
         </div>
-        <ContactForm initialService={service} initialProduct={product} />
+        <ContactForm
+          key={JSON.stringify([service, product])}
+          initialService={service}
+          initialProduct={product}
+        />
       </div>
     </section>
   );

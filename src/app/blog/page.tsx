@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { BlogSection, ContactCTA, PageIntro } from '@/components/Sections';
-export const metadata: Metadata = {
-  title: 'Blog',
-  description:
-    'Practical ideas about AI, data and automation for your business. The LeeqTech blog.',
-};
+export const metadata = pageMeta(
+  '/blog/',
+  'Blog',
+  'Practical ideas about AI, data and automation for your business. The LeeqTech blog.',
+);
 export default function Blog() {
   return (
     <>

@@ -1,11 +1,13 @@
 'use client';
 
+import { company, mail } from '@/config/company';
 import { FormEvent, useState } from 'react';
 import { MessageCircle, Send, X } from 'lucide-react';
 
 type ChatMessage = { from: 'bot' | 'user'; text: string; emailHref?: string };
 
 const quickQuestions = [
+  'Can I try Guad Books?',
   'What does LeeqTech do?',
   'What services do you offer?',
   'What products have you built?',
@@ -26,8 +28,16 @@ function answerFor(question: string) {
     normalized.includes('phone') ||
     normalized.includes('email')
   ) {
-    return 'You can reach LeeqTech at info@leeqtech.com or +250 792 468 681. We are based in Nyarugage, Kigali.';
+    return `Reach us at ${company.email} or call or WhatsApp ${company.phone}. We’re based in ${company.location}.`;
   }
+  if (/guad|bookkeeping|payroll|accounting|tax/.test(normalized))
+    return `Guad Books is our flagship accounting platform in development for Rwandan businesses. Email ${company.email} to request a demo.`;
+  if (/organizeme|organiseme/.test(normalized))
+    return `OrganizeMe brings links, notes and reminders together. Contact ${company.email} about early access.`;
+  if (normalized.includes('habconnect'))
+    return 'HabConnect is our community project for the Ethiopian diaspora, with country guides and local service discovery.';
+  if (normalized.includes('what does leeqtech do'))
+    return 'We develop Guad Books, OrganizeMe and HabConnect from Kigali and offer technology services across Africa.';
   if (normalized.includes('service')) {
     return 'LeeqTech helps with consulting, web and mobile development, AI, data engineering, IT solutions and automation.';
   }
@@ -60,7 +70,7 @@ function answerFor(question: string) {
     normalized.includes('based') ||
     normalized.includes('location')
   ) {
-    return 'LeeqTech is based in Nyarugage, Kigali, Rwanda, and works with organisations across Africa.';
+    return 'LeeqTech is based in Kigali, Rwanda, and works with organisations across Africa.';
   }
   if (normalized.includes('africa') || normalized.includes('rwanda')) {
     return 'We are rooted in Rwanda and build useful technology for people and organisations across Africa.';
@@ -72,7 +82,7 @@ function answerFor(question: string) {
 }
 
 function isKnownQuestion(question: string) {
-  return /hello|hi|what|service|product|contact|phone|email|cost|price|start|process|support|after|web|mobile|app|ai|data|report|automat|where|based|location|africa|rwanda|security|privacy/i.test(
+  return /guad|bookkeeping|payroll|accounting|tax|organi[sz]eme|habconnect|hello|hi|what|service|product|contact|phone|email|cost|price|start|process|support|after|web|mobile|app|ai|data|report|automat|where|based|location|africa|rwanda|security|privacy/i.test(
     question,
   );
 }
@@ -92,7 +102,7 @@ export default function LeeqChatbot() {
     if (!value) return;
     const unknown = !isKnownQuestion(value);
     const emailHref = unknown
-      ? `mailto:info@leeqtech.com?subject=${encodeURIComponent('Question for LeeqTech')}&body=${encodeURIComponent(value)}`
+      ? `${mail('Question for LeeqTech')}&body=${encodeURIComponent(value)}`
       : undefined;
     setMessages((current) => [
       ...current,
@@ -126,7 +136,7 @@ export default function LeeqChatbot() {
                 {message.text}
                 {message.emailHref && (
                   <a className="leeq-chat-email-link" href={message.emailHref}>
-                    Send to info@leeqtech.com
+                    Email {company.email}
                   </a>
                 )}
               </p>

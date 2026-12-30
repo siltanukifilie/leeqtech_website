@@ -1,0 +1,8 @@
+# Content and release decisions
+
+- Keep leadership hidden at the owner’s request. No founder information is bundled in the site. The team component accepts approved photos, names, roles, biographies and profile URLs when publication is authorised.
+- The public contact is sltanu@leeqtech.org. Telephone and WhatsApp both use +250 792 468 681. Keep Kigali, Rwanda until a more specific business address is verified.
+- Confirm product release stages and which capabilities are live. The site conservatively treats all three as in development and labels the feature lists as planned. Provide actual screenshots, approved demo URLs or store listings before promising live access. Confirm pricing and subscription terms separately.
+- Confirm the company founding year, approved social pages and evidence of company-level recognition, customer outcomes or pilots. A personal fellowship or an email addressed to an individual does not establish a client relationship. Obtain permission before using third-party marks and case material.
+- Check the policy drafts with a qualified reviewer against actual processing locations, retention periods, transfers, rights procedures, provider agreements and applicable Rwandan law. Review the [Data Protection and Privacy Office guidance](https://dpo.gov.rw/guidance/data-subjects/know-your-rights-to-privacy-when-you-are-requested-for-your-personal-data) and [data subject rights](https://dpo.gov.rw/dpp-law/rights-of-the-data-subject).
+- Existing articles and their shared template remain in place. Suggested next articles include a verified Guad Books walkthrough and an OrganizeMe project example. Use approved authorship, dates and evidence.

@@ -13,17 +13,6 @@ export interface Service {
   imagePosition: string;
 }
 
-export interface Product {
-  id: string;
-  name: string;
-  category: string;
-  description: string;
-  tags: string[];
-  url?: string;
-  features?: string[];
-  goal?: string;
-}
-
 export interface FAQ {
   question: string;
   answer: string;
@@ -126,7 +115,7 @@ export const services: Service[] = [
     description:
       'Connect the systems behind your business. Connected technology that supports your day-to-day work.',
     includes: ['Business applications', 'Cloud and infrastructure planning', 'System integration'],
-    image: '/assets/photos/services/it-v2.png',
+    image: '/optimised/it-v2.webp',
     imageAlt: 'AI-generated scene of two African technicians working in a clean server aisle',
     imagePosition: 'center 38%',
   },
@@ -146,48 +135,16 @@ export const services: Service[] = [
   },
 ];
 
-export const products: Product[] = [
-  {
-    id: 'habconnect',
-    name: 'HabConnect',
-    category: 'Community & connection',
-    description:
-      'A platform designed to help the Ethiopian diaspora find useful country information, discover professional services and connect with a supportive community.',
-    tags: ['Country guides', 'Professional discovery', 'Community'],
-  },
-  {
-    id: 'organizeme',
-    name: 'OrganizeMe',
-    category: 'Focus & organisation',
-    description:
-      'Keep links, notes and priorities in one place. Organise resources into folders and stay on top of deadlines with reminders.',
-    tags: ['Link collections', 'Quick save', 'Reminders'],
-  },
-  {
-    id: 'guad-books',
-    name: 'Guad Books',
-    category: 'Accounting & tax compliance',
-    description:
-      'Accounting and tax compliance for African businesses, starting in Rwanda. Manage bookkeeping, banking, payroll and taxes with clear reports and AI-assisted guidance.',
-    tags: ['Bookkeeping', 'Payroll', 'Tax compliance'],
-    url: 'https://guadtax.lovable.app/',
-    features: [
-      'Bookkeeping for income, expenses, EBM and withholding tax.',
-      'Bank imports, reconciliation, attachments and balances.',
-      'Payroll with PAYE, RSSB, maternity, medical and hazard calculations.',
-      'Support for VAT, quarterly income tax, corporate income tax and trading licences.',
-      'Financial statements, reports, exports, reminders and document storage.',
-      'AI-assisted accounting and tax guidance.',
-    ],
-    goal: 'Simpler, more accurate financial management for African businesses.',
-  },
-];
-
 export const faqs: FAQ[] = [
+  {
+    question: 'Can I try Guad Books?',
+    answer:
+      'Guad Books is in development. Request a demo through our contact page and tell us which bookkeeping, payroll or reporting task you would like to see. We’ll confirm what is available.',
+  },
   {
     question: 'What does LeeqTech do?',
     answer:
-      'We build our own digital products, including HabConnect, OrganizeMe and Guad Books. We also help organisations through technology consulting, web and mobile development, AI, data engineering, IT solutions and automation.',
+      'We build our own digital products, led by Guad Books, our accounting platform for Rwandan businesses. We also help organisations through technology consulting, web and mobile development, AI, data engineering, IT solutions and automation.',
   },
   {
     question: 'How do we start a project?',
@@ -207,7 +164,7 @@ export const faqs: FAQ[] = [
   {
     question: 'How much does a project cost?',
     answer:
-      'Pricing depends on scope, complexity, integrations and delivery requirements. A proposal can be prepared after these details are understood; there is no fixed price listed here.',
+      'Pricing depends on scope, complexity, integrations and delivery requirements. A proposal can be prepared after these details are understood. There is no fixed price listed here.',
   },
   {
     question: 'How do you approach data privacy and security?',

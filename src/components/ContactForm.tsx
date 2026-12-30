@@ -1,5 +1,8 @@
 'use client';
 
+import { company, mail } from '@/config/company';
+import { products } from '@/lib/products';
+import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 
 type ContactFormProps = { initialService?: string; initialProduct?: string };
@@ -25,6 +28,12 @@ type ContactWindow = Window & {
 };
 
 const SERVICES = [
+  'Guad Books demonstration',
+  'OrganizeMe enquiry',
+  'HabConnect enquiry',
+  'Product support',
+  'Business partnership',
+  'General enquiry',
   'Consulting',
   'Development',
   'AI technology',
@@ -38,6 +47,8 @@ type FormValues = {
   name: string;
   email: string;
   service: Service | '';
+  company: string;
+  product: string;
   message: string;
   website: string;
   consent: boolean;
@@ -56,24 +67,34 @@ function recognisedService(value?: string): Service | '' {
   return SERVICES.find((service) => service === value) || '';
 }
 
-function productEnquiry(product?: string): string {
-  let name = product;
-  if (name === 'Link Nest' || name === 'LinkNest' || name === 'Organizeme') name = 'OrganizeMe';
-  else if (name === 'GuadAI') name = 'Guad Books';
-  return name && ['HabConnect', 'OrganizeMe', 'Guad Books'].includes(name)
-    ? `I would like to learn more about ${name}.`
-    : '';
-}
-
 function emptyValues(service?: string, product?: string): FormValues {
-  const message = productEnquiry(product);
+  const legacy =
+    product === 'GuadAI'
+      ? 'Guad Books'
+      : ['Link Nest', 'LinkNest', 'Organizeme'].includes(product || '')
+        ? 'OrganizeMe'
+        : product;
+  const selected = products.find((p) => p.name === legacy);
+  const category =
+    selected?.id === 'guad-books'
+      ? 'Guad Books demonstration'
+      : selected
+        ? recognisedService(selected.name + ' enquiry')
+        : '';
   return {
     name: '',
     email: '',
-    service: recognisedService(service) || (message ? 'Not sure yet' : ''),
-    message,
-    website: '',
+    company: '',
+    product: selected?.name || '',
+    service: category || recognisedService(service),
+    message:
+      selected?.id === 'guad-books'
+        ? 'I would like to request a demo of Guad Books.'
+        : selected
+          ? `I would like to learn more about ${selected.name}.`
+          : '',
     consent: false,
+    website: '',
   };
 }
 
@@ -165,22 +186,6 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
       requestRef.current?.abort();
     };
   }, []);
-
-  useEffect(() => {
-    if (initialService !== undefined) {
-      setValues((current) => ({ ...current, service: recognisedService(initialService) }));
-    }
-  }, [initialService]);
-
-  useEffect(() => {
-    const message = productEnquiry(initialProduct);
-    if (!message) return;
-    setValues((current) => ({
-      ...current,
-      service: current.service || 'Not sure yet',
-      message: current.message.trim() ? current.message : message,
-    }));
-  }, [initialProduct, initialService]);
 
   useEffect(() => {
     if (!configured || !containerRef.current) return;
@@ -291,6 +296,10 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
         body: JSON.stringify({ ...payload, token }),
         signal: controller.signal,
       });
+      if (response.status === 429) {
+        setStatus('This enquiry was repeated or sent too often. Please wait before trying again.');
+        return;
+      }
       if (response.status !== 201) throw new Error('Delivery not confirmed');
       if (!mountedRef.current) return;
       setValues(emptyValues(initialService, initialProduct));
@@ -313,6 +322,26 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
     }
   }
 
+  if (!configured) {
+    const subject = values.service || 'LeeqTech enquiry';
+    return (
+      <div className="contact-form email-fallback">
+        <p className="eyebrow">{subject}</p>
+        <h2>Send us an email</h2>
+        <p>
+          The online form is currently unavailable. Email us directly and include what you’d like to
+          discuss.
+        </p>
+        <a className="button button-primary" href={mail(subject)}>
+          {values.product === 'Guad Books' ? 'Request a demo by email' : 'Open email app'}
+        </a>
+        <p className="form-note">
+          Or write to <a href={mail(subject)}>{company.email}</a>. Please leave out sensitive
+          information.
+        </p>
+      </div>
+    );
+  }
   return (
     <form
       className="contact-form"
@@ -354,6 +383,42 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
           />
         </label>
       </div>
+      <label className="field">
+        Organisation (optional)
+        <input
+          name="company"
+          autoComplete="organization"
+          maxLength={160}
+          disabled={isSubmitting}
+          value={values.company}
+          onChange={(e) => setValues({ ...values, company: e.target.value })}
+        />
+      </label>
+      <label className="field">
+        Product of interest
+        <select
+          name="product"
+          disabled={isSubmitting}
+          value={values.product}
+          onChange={(e) => {
+            const next = emptyValues(undefined, e.target.value);
+            const old = emptyValues(undefined, values.product);
+            setValues({
+              ...values,
+              product: next.product,
+              service:
+                values.service === old.service || !values.service ? next.service : values.service,
+              message:
+                values.message === old.message || !values.message ? next.message : values.message,
+            });
+          }}
+        >
+          <option value="">No specific product</option>
+          {products.map((p) => (
+            <option key={p.id}>{p.name}</option>
+          ))}
+        </select>
+      </label>
       <label className="field" htmlFor={`${id}-service`}>
         How can we help?
         <select
@@ -363,10 +428,24 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
           value={values.service}
           disabled={isSubmitting}
           onChange={(event) =>
-            setValues((current) => ({ ...current, service: recognisedService(event.target.value) }))
+            setValues((current) => {
+              const service = recognisedService(event.target.value);
+              const product = products.find((p) => service.startsWith(p.name + ' '))?.name;
+              return {
+                ...current,
+                service,
+                product: product || current.product,
+                message:
+                  product &&
+                  (!current.message ||
+                    current.message === emptyValues(undefined, current.product).message)
+                    ? emptyValues(undefined, product).message
+                    : current.message,
+              };
+            })
           }
         >
-          <option value="">Choose a service</option>
+          <option value="">Choose a topic</option>
           {SERVICES.map((service) => (
             <option key={service} value={service}>
               {service}
@@ -375,7 +454,7 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
         </select>
       </label>
       <label className="field" htmlFor={`${id}-message`}>
-        Tell us about your project
+        Your message
         <textarea
           id={`${id}-message`}
           name="message"
@@ -388,12 +467,12 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
           onChange={(event) =>
             setValues((current) => ({ ...current, message: event.target.value }))
           }
-          placeholder="What would you like to build or improve?"
+          placeholder="How can we help?"
           aria-describedby={`${id}-message-note`}
         />
       </label>
       <p className="form-note" id={`${id}-message-note`}>
-        A few sentences about your goal will help us get started.
+        Use 20–4,000 characters. Please exclude sensitive records.
       </p>
       <div hidden aria-hidden="true">
         <label htmlFor={`${id}-website`}>Website</label>
@@ -420,7 +499,10 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
             setValues((current) => ({ ...current, consent: event.target.checked }))
           }
         />
-        <span>I agree to LeeqTech using these details to respond to my enquiry.</span>
+        <span>
+          I agree to LeeqTech using these details to respond to my enquiry as described in the{' '}
+          <Link href="/privacy-policy/">privacy policy</Link>.
+        </span>
       </label>
       {configured && <div ref={containerRef} />}
       <p
@@ -430,7 +512,9 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
         aria-live="polite"
         aria-atomic="true"
       >
-        {status || verificationError}
+        {verificationError ||
+          status ||
+          (!verified ? 'Complete the verification to enable sending.' : '')}
       </p>
       <button
         className="button button-primary"
@@ -439,6 +523,9 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
       >
         {isSubmitting ? 'Sending…' : 'Send enquiry'}
       </button>
+      <p className="form-note">
+        Prefer email? <a href={mail(values.service)}>{company.email}</a>
+      </p>
     </form>
   );
 }

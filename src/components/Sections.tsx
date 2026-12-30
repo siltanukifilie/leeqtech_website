@@ -1,24 +1,22 @@
 import Link from 'next/link';
 import {
   Compass,
-  Mail,
   MessageCircle,
   MessagesSquare,
   PanelsTopLeft,
   Handshake,
-  MapPin,
-  Phone,
   CircleHelp,
   Lightbulb,
   Plus,
   Check,
 } from 'lucide-react';
-import { articles, faqs, mission, products, services, vision } from '@/lib/content';
+import { articles, faqs, mission, services, vision } from '@/lib/content';
 import ServiceIcon from './ServiceIcon';
 import ServiceFlipGrid from './ServiceFlipGrid';
 
-const whatsapp =
-  'https://wa.me/250792468682?text=Hello%20LeeqTech%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20services.';
+import { Contacts } from './Company';
+import { company } from '@/config/company';
+import { products, flagship, productPath, enquiryPath } from '@/lib/products';
 
 export function PageIntro({
   label,
@@ -61,7 +59,7 @@ export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
         {!detailed && (
           <div className="section-heading">
             <div>
-              <p className="eyebrow">02 / What we do</p>
+              <p className="eyebrow">03 / Technology services</p>
               <h2 id="services-heading">
                 The right technology.
                 <br />
@@ -70,8 +68,8 @@ export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
             </div>
             <div>
               <p>
-                From the first conversation to a working solution. Bring us your challenge; we’ll
-                help you find a practical way forward.
+                From the first conversation to a working solution. Tell us what you need. We’ll help
+                you find a practical way forward.
               </p>
               <Link href="/services/" className="text-link">
                 Explore our services
@@ -144,7 +142,9 @@ export function AboutSection({ full = false }: { full?: boolean }) {
         <div className="about-grid">
           <div className="about-visual">
             <img
-              src="/assets/photos/kigali-city.png"
+              src="/optimised/kigali-city.webp"
+              srcSet="/optimised/kigali-city-640.webp 640w, /optimised/kigali-city.webp 1100w"
+              sizes="(max-width: 600px) 90vw, (max-width:820px) 760px, 560px"
               alt="Kigali city and its green hills"
               width="1536"
               height="1024"
@@ -162,14 +162,18 @@ export function AboutSection({ full = false }: { full?: boolean }) {
               <br />
               <span className="blue-text">Technology partners.</span>
             </h2>
-            <p className="large-copy">
-              Building useful products is at the heart of Leeq Technologies.
-            </p>
+            <p className="large-copy">We build software in {company.location}.</p>
             <p>
-              Based in Rwanda, we create our own digital platforms and partner with organisations
-              across Africa to build useful technology. We connect product thinking, design and
-              development with the people who will use what we build.
+              {company.legalName} develops Guad Books for small businesses and accountants. We also
+              build OrganizeMe for people managing projects and HabConnect for the Ethiopian
+              diaspora.
             </p>
+            {full && (
+              <p>
+                Our engineering team also works with organisations across Africa on web and mobile
+                applications, AI, data engineering and automation.
+              </p>
+            )}
             {!full && (
               <Link href="/about/" className="text-link">
                 Get to know LeeqTech
@@ -177,77 +181,44 @@ export function AboutSection({ full = false }: { full?: boolean }) {
             )}
           </div>
         </div>
-        <div className="purpose-grid">
-          <article>
-            <span className="purpose-icon icon-badge" aria-hidden="true">
-              <Compass size={24} strokeWidth={1.75} />
-            </span>
-            <p className="eyebrow">Our mission</p>
-            <h3>Make possibility practical.</h3>
-            <p>{mission}</p>
-          </article>
-          <article className="vision-card">
-            <div className="vision-content">
-              <div className="vision-copy">
-                <span className="purpose-icon icon-badge" aria-hidden="true">
-                  <Lightbulb size={24} strokeWidth={1.75} />
-                </span>
-                <p className="eyebrow">Our vision</p>
-                <h3>
-                  A brighter Africa,
-                  <br />
-                  enabled by technology.
-                </h3>
-                <p>{vision}</p>
+        {full && (
+          <div className="purpose-grid">
+            <article>
+              <span className="purpose-icon icon-badge" aria-hidden="true">
+                <Compass size={24} strokeWidth={1.75} />
+              </span>
+              <p className="eyebrow">Our mission</p>
+              <h3>Make possibility practical.</h3>
+              <p>{mission}</p>
+            </article>
+            <article className="vision-card">
+              <div className="vision-content">
+                <div className="vision-copy">
+                  <span className="purpose-icon icon-badge" aria-hidden="true">
+                    <Lightbulb size={24} strokeWidth={1.75} />
+                  </span>
+                  <p className="eyebrow">Our vision</p>
+                  <h3>
+                    A brighter Africa,
+                    <br />
+                    enabled by technology.
+                  </h3>
+                  <p>{vision}</p>
+                </div>
+                <img
+                  className="vision-map"
+                  src="/optimised/connected-africa-blue.webp"
+                  alt=""
+                  width="1297"
+                  height="1212"
+                  loading="lazy"
+                />
               </div>
-              <img
-                className="vision-map"
-                src="/assets/photos/connected-africa-blue.png"
-                alt=""
-                width="1297"
-                height="1212"
-                loading="lazy"
-              />
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
+        )}
       </div>
     </section>
-  );
-}
-
-function ProductVisual({ id }: { id: string }) {
-  return (
-    <div className={`product-visual product-visual-${id}`} aria-hidden="true">
-      {id === 'habconnect' ? (
-        <img
-          className="product-image"
-          src="/assets/products/habconnect.png"
-          alt=""
-          width="1536"
-          height="1024"
-          loading="lazy"
-        />
-      ) : id === 'organizeme' ? (
-        <img
-          className="product-image"
-          src="/assets/products/organizeme-v2.png"
-          alt=""
-          width="1536"
-          height="1024"
-          loading="lazy"
-        />
-      ) : (
-        <img
-          className="product-image"
-          src="/assets/products/guad-books.png"
-          alt=""
-          width="1672"
-          height="941"
-          loading="lazy"
-        />
-      )}
-    </div>
   );
 }
 
@@ -261,8 +232,8 @@ export function ProductsSection({ standalone = false }: { standalone?: boolean }
         {!standalone && (
           <div className="section-heading">
             <div>
-              <p className="eyebrow">03 / Products by LeeqTech</p>
-              <h2 id="products-heading">Products built with purpose.</h2>
+              <p className="eyebrow">02 / Products by LeeqTech</p>
+              <h2 id="products-heading">Our software products.</h2>
             </div>
           </div>
         )}
@@ -274,9 +245,23 @@ export function ProductsSection({ standalone = false }: { standalone?: boolean }
         <div className="product-grid">
           {products.map((product) => (
             <article className="product-card" key={product.id} id={product.id}>
-              <ProductVisual id={product.id} />
+              <div className={`product-visual product-visual-${product.id}`}>
+                <img
+                  className="product-image"
+                  alt={product.imageAlt}
+                  src={product.image}
+                  srcSet={`${product.image.replace('.webp', '-800.webp')} 800w, ${product.image} ${product === flagship ? 1672 : 1536}w`}
+                  sizes="(max-width: 960px) 90vw, 640px"
+                  width={product === flagship ? 1672 : 1536}
+                  height={product === flagship ? 941 : 1024}
+                  loading={standalone && product === flagship ? 'eager' : 'lazy'}
+                />
+              </div>
               <div className="product-copy">
-                <p className="eyebrow">{product.category}</p>
+                <p className="eyebrow">
+                  {product === flagship ? 'Flagship · ' : ''}
+                  {product.category}
+                </p>
                 <h3>{product.name}</h3>
                 <p>{product.description}</p>
                 <div className="tags">
@@ -284,38 +269,16 @@ export function ProductsSection({ standalone = false }: { standalone?: boolean }
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                {standalone && product.features && (
-                  <details className="product-features">
-                    <summary>
-                      What’s included
-                      <Plus size={18} aria-hidden="true" />
-                    </summary>
-                    <ul>
-                      {product.features.map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-                    {product.goal && <p>{product.goal}</p>}
-                  </details>
-                )}
-                {product.url ? (
-                  <a
-                    className="text-link"
-                    href={product.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Explore ${product.name} (opens in a new tab)`}
-                  >
+                <div className="hero-actions">
+                  <Link className="text-link" href={productPath(product)}>
                     Explore {product.name}
-                  </a>
-                ) : (
-                  <Link
-                    className="text-link"
-                    href={`/contact/?product=${encodeURIComponent(product.name)}`}
-                  >
-                    Ask about {product.name}
                   </Link>
-                )}
+                  {product === flagship && (
+                    <Link href={enquiryPath(product)} className="button button-primary">
+                      {product.action}
+                    </Link>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -386,7 +349,7 @@ export function AfricaBanner() {
   return (
     <section className="africa-banner">
       <img
-        src="/assets/photos/african-city-panorama.png"
+        src="/optimised/african-city-panorama.webp"
         width="2172"
         height="724"
         alt="African city skyline at dusk"
@@ -465,7 +428,7 @@ export function BlogSection({ standalone = false }: { standalone?: boolean }) {
               <Link
                 href={`/blog/${article.slug}/`}
                 className="text-link"
-                aria-label={`Read ${article.title}`}
+                aria-label={`Read the story — ${article.title}`}
               >
                 Read the story
               </Link>
@@ -503,7 +466,7 @@ export function FAQSection({ standalone = false }: { standalone?: boolean }) {
           {faqs.map((faq, index) => (
             <details key={faq.question} name="faq">
               <summary>
-                <span className="faq-number">0{index + 1}</span>
+                <span className="faq-number">{String(index + 1).padStart(2, '0')}</span>
                 <span>{faq.question}</span>
                 <Plus size={19} aria-hidden="true" />
               </summary>
@@ -540,27 +503,14 @@ export function ContactSection() {
           </p>
           <a
             className="button button-primary whatsapp-button"
-            href={whatsapp}
+            href={company.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
           >
             <MessageCircle size={18} aria-hidden="true" />
             Chat on WhatsApp
           </a>
-          <div className="contact-details">
-            <a className="contact-detail" href="tel:+250792468681">
-              <Phone size={16} aria-hidden="true" />
-              +250 792 468 681
-            </a>
-            <a className="contact-detail" href="mailto:info@leeqtech.com">
-              <Mail size={16} aria-hidden="true" />
-              info@leeqtech.com
-            </a>
-            <div className="contact-detail">
-              <MapPin size={17} aria-hidden="true" />
-              Nyarugage, Kigali
-            </div>
-          </div>
+          <Contacts />
         </div>
       </div>
     </section>

@@ -1,3 +1,5 @@
+import { company } from '@/config/company';
+import { CompanySchema } from '@/lib/seo';
 import type { Metadata, Viewport } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -6,9 +8,10 @@ import SiteMotion from '@/components/SiteMotion';
 import DigitalBackground from '@/components/DigitalBackground';
 import LeeqChatbot from '@/components/LeeqChatbot';
 import './globals.css';
+import './products.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.leeqtech.org'),
+  metadataBase: new URL(company.origin),
   title: { default: 'LeeqTech', template: '%s | LeeqTech' },
   description:
     'LeeqTech builds digital products from Rwanda and helps organisations across Africa with development, AI, data, IT, automation and technology consulting.',
@@ -22,25 +25,34 @@ export const metadata: Metadata = {
       },
     ],
   },
-  icons: { icon: '/assets/leeq-symbol.png', apple: '/assets/leeq-symbol.png' },
+  icons: { icon: '/optimised/leeq-symbol.webp', apple: '/assets/leeq-symbol.png' },
 };
 export const viewport: Viewport = { themeColor: '#153B39' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en-GB" data-scroll-behavior="smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href="/optimised/outfit.woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href="/optimised/inter.woff2"
+          crossOrigin="anonymous"
         />
       </head>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <CompanySchema />
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

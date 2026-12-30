@@ -10,7 +10,7 @@ export default function Brand() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
     >
       <span className="brand-crop">
-        <img src="/assets/leeq-wordmark-right-q.png" width="2172" height="724" alt="LeeQ" />
+        <img src="/optimised/leeq-wordmark-right-q.webp" width="2172" height="724" alt="LeeQ" />
       </span>
     </Link>
   );

@@ -1,12 +1,12 @@
-import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { ContactCTA, PageIntro, ProcessSection, ServicesSection } from '@/components/Sections';
 import { services } from '@/lib/content';
-export const metadata: Metadata = {
-  title: 'Services',
-  description:
-    'Consulting, web and mobile development, AI, data engineering, IT solutions and automation from LeeqTech.',
-};
+export const metadata = pageMeta(
+  '/services/',
+  'Services',
+  'Consulting, web and mobile development, AI, data engineering, IT solutions and automation from LeeqTech.',
+);
 export default function Services() {
   return (
     <>

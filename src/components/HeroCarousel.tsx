@@ -1,13 +1,37 @@
 'use client';
 
 import Link from 'next/link';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, ChevronLeft, ChevronRight, BookOpen, Folders, Users } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
 import { services } from '@/lib/content';
-import ServiceIcon from './ServiceIcon';
+import { products, productPath } from '@/lib/products';
+import { Sparkles, PanelsTopLeft } from 'lucide-react';
 import './hero-carousel.css';
 
-const slides = services;
+const slides = [
+  ...products.map((p, i) => ({
+    id: p.id,
+    title: p.name,
+    headline: p.headline,
+    description: p.description,
+    image: p.image,
+    imagePosition: p.position,
+    imageAlt: p.imageAlt,
+    href: productPath(p),
+    cta: 'Explore ' + p.name,
+    Icon: [BookOpen, Folders, Users][i],
+  })),
+  ...services
+    .filter((s) => ['ai', 'development'].includes(s.id))
+    .reverse()
+    .map((s) => ({
+      ...s,
+      Icon: s.id === 'ai' ? Sparkles : PanelsTopLeft,
+      title: s.id === 'ai' ? 'AI & automation' : 'Technology services',
+      cta: 'Explore our services',
+      href: s.id === 'ai' ? '/services/#service-ai' : '/services/',
+    })),
+];
 
 const ROTATION_DELAY = 5 * 1000;
 const DOUBLE_TAP_DELAY = 450;
@@ -68,6 +92,14 @@ export default function HeroCarousel() {
     return () => observer.disconnect();
   }, []);
 
+  // Fetch the following slide only after the initial visual has painted.
+  const [preload, setPreload] = useState(false);
+  const [previous, setPrevious] = useState<number>();
+  useEffect(() => {
+    if (reducedMotion || !inView) return;
+    const id = window.setTimeout(() => setPreload(true), 1600);
+    return () => window.clearTimeout(id);
+  }, [inView, reducedMotion]);
   const canPlay = !isPaused && !keyboardPaused && !reducedMotion && pageVisible && inView;
 
   useEffect(() => {
@@ -79,6 +111,7 @@ export default function HeroCarousel() {
         setCycle((value) => value + 1);
         return;
       }
+      setPrevious(activeIndex);
       setActiveIndex(nextIndex);
     }, ROTATION_DELAY);
     return () => window.clearTimeout(timer);
@@ -86,8 +119,9 @@ export default function HeroCarousel() {
 
   const stopped = isPaused || keyboardPaused;
 
-  function advanceSlide() {
-    const nextIndex = (activeIndex + 1) % slides.length;
+  function advanceSlide(direction = 1) {
+    const nextIndex = (activeIndex + direction + slides.length) % slides.length;
+    setPrevious(activeIndex);
     setActiveIndex(nextIndex);
     setCycle((value) => value + 1);
     setAnnouncement(`${slides[nextIndex].title}, slide ${nextIndex + 1} of ${slides.length}.`);
@@ -146,7 +180,7 @@ export default function HeroCarousel() {
     <section
       className="hero-carousel"
       ref={carouselRef}
-      aria-label="Explore our services"
+      aria-label="Explore products and services"
       aria-roledescription="carousel"
       onFocusCapture={(event) => {
         if (event.target.matches(':focus-visible')) setKeyboardPaused(true);
@@ -159,8 +193,8 @@ export default function HeroCarousel() {
         className="hero-carousel__stage"
         tabIndex={0}
         role="group"
-        aria-label="Service slideshow. Double-tap or press Enter to show the next service."
-        aria-keyshortcuts="Enter Space ArrowRight"
+        aria-label="Slideshow. Use the arrow keys to change slides."
+        aria-keyshortcuts="Enter Space ArrowRight ArrowLeft"
         onPointerDown={handlePointerDown}
         onPointerMove={(event) => {
           const start = pointerDown.current;
@@ -183,9 +217,9 @@ export default function HeroCarousel() {
             event.shiftKey
           )
             return;
-          if (['Enter', ' ', 'ArrowRight'].includes(event.key)) {
+          if (['Enter', ' ', 'ArrowRight', 'ArrowLeft'].includes(event.key)) {
             event.preventDefault();
-            advanceSlide();
+            advanceSlide(event.key === 'ArrowLeft' ? -1 : 1);
           }
         }}
         onPointerCancel={() => {
@@ -206,39 +240,62 @@ export default function HeroCarousel() {
               aria-hidden={!active}
               inert={!active}
             >
-              <img
-                className="hero-carousel__photo"
-                ref={(element) => {
-                  imageRefs.current[index] = element;
-                }}
-                src={slide.image}
-                alt={slide.imageAlt}
-                width="1500"
-                height="1000"
-                loading="eager"
-                fetchPriority={index === 0 ? 'high' : 'low'}
-                style={{ objectPosition: slide.imagePosition }}
-              />
+              {(active ||
+                (preload && (activeIndex + 1) % slides.length === index) ||
+                previous === index) && (
+                <img
+                  className="hero-carousel__photo"
+                  ref={(element) => {
+                    imageRefs.current[index] = element;
+                  }}
+                  src={slide.image}
+                  srcSet={
+                    index < products.length
+                      ? `${slide.image.replace('.webp', '-800.webp')} 800w, ${slide.image} ${index === 0 ? 1672 : 1536}w`
+                      : undefined
+                  }
+                  sizes="(max-width: 700px) 396px, (max-width: 1300px) 94vw, 1240px"
+                  alt={slide.imageAlt}
+                  width="1500"
+                  height="1000"
+                  loading="eager"
+                  fetchPriority={index === 0 ? 'high' : 'low'}
+                  style={{ objectPosition: slide.imagePosition }}
+                />
+              )}
               <div className="hero-carousel__shade" aria-hidden="true" />
               <div className="hero-carousel__category">
-                <ServiceIcon id={slide.id} size={20} />
+                <slide.Icon size={20} aria-hidden />
                 {slide.title}
               </div>
               <div className="hero-carousel__caption">
                 <h2>{slide.headline}</h2>
                 <p>{slide.description}</p>
-                <Link href={`/services/#service-${slide.id}`} tabIndex={active ? 0 : -1}>
-                  Explore{' '}
-                  {slide.id === 'ai'
-                    ? 'AI'
-                    : slide.id === 'it'
-                      ? 'IT solutions'
-                      : slide.shortTitle.toLowerCase()}
+                <Link prefetch={false} href={slide.href} tabIndex={active ? 0 : -1}>
+                  {slide.cta}
                 </Link>
               </div>
             </article>
           );
         })}
+        <div className="slide-controls">
+          <button
+            type="button"
+            className="hero-carousel__rotation"
+            aria-label="Previous slide"
+            onClick={() => advanceSlide(-1)}
+          >
+            <ChevronLeft size={18} aria-hidden />
+          </button>
+          <button
+            type="button"
+            className="hero-carousel__rotation"
+            aria-label="Next slide"
+            onClick={() => advanceSlide()}
+          >
+            <ChevronRight size={18} aria-hidden />
+          </button>
+        </div>
         <button
           className="hero-carousel__rotation"
           type="button"
@@ -247,8 +304,8 @@ export default function HeroCarousel() {
             reducedMotion
               ? 'Automatic slides are off for reduced motion'
               : stopped
-                ? 'Play service slideshow'
-                : 'Pause service slideshow'
+                ? 'Play slideshow'
+                : 'Pause slideshow'
           }
           onClick={() => {
             if (stopped) {

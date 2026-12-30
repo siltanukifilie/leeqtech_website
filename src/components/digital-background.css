@@ -221,3 +221,10 @@ body {
     display: none;
   }
 }
+
+/* Preserve the moving network on small screens without repainting blurred SVG paths. */
+@media (max-width: 700px) {
+  .digital-background :is(.digital-links, .digital-node--accent, .digital-signal) {
+    filter: none;
+  }
+}
