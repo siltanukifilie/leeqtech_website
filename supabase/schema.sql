@@ -1,5 +1,4 @@
--- Target reference schema for LeeqTech (gbzjapigsmkzofjsibib); do not reapply.
--- Existing deployments also need their service constraint updated for Development.
+-- Baseline before product enquiries. For a fresh local database apply this file then supabase/migrations in order. Do not replay on an existing deployment.
 create table public.leeqtech_enquiries (
  id uuid primary key default gen_random_uuid(),
  created_at timestamptz not null default now(),

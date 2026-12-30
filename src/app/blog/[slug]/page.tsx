@@ -1,3 +1,5 @@
+import { Breadcrumbs, Schema, publisher } from '@/lib/seo';
+import { absolute } from '@/config/company';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -16,6 +18,7 @@ export async function generateMetadata({
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
   return {
+    alternates: { canonical: absolute(`/blog/${article.slug}/`) },
     title: article.title,
     description: article.description,
     openGraph: {
@@ -41,6 +44,22 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
   const relatedArticles = articles.filter((item) => item.slug !== slug);
   return (
     <>
+      <Breadcrumbs
+        items={[
+          ['Insights', '/blog/'],
+          [article.title, `/blog/${article.slug}/`],
+        ]}
+      />
+      <Schema
+        data={{
+          '@type': 'Article',
+          headline: article.title,
+          description: article.description,
+          url: absolute(`/blog/${article.slug}/`),
+          image: absolute(article.image),
+          publisher,
+        }}
+      />
       <article className="article-page">
         <header className="article-header container">
           <Link className="text-link" href="/blog/">
