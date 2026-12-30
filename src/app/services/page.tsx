@@ -14,7 +14,7 @@ export default function Services() {
         label="Our expertise"
         title="Built around your goals."
         accent="Ready for what’s next."
-        description="A clear plan. The right tools. A useful outcome. Explore how we can help you build, connect and improve your technology."
+        description="We can help you plan a project, build a web or mobile app, connect your IT systems, organise your data or automate work with AI."
       />
       <nav className="service-jump-links container" aria-label="Explore a service">
         {services.map((service) => (

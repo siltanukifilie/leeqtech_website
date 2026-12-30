@@ -2,7 +2,7 @@
 
 ## Preview and validate
 
-Use Node 24 with npm. Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build` and `npm run check:export`. Inspect `out/` with a static HTTP server. The site needs no Next.js runtime. Test keyboard navigation, narrow screens, the initial Guad Books slide and the demo link.
+Use Node 24 with npm. Run `npm ci`, `npm run typecheck`, `npm test`, `npm run build` and `npm run check:export`. Inspect `out/` with a static HTTP server. The site needs no Next.js runtime. Test keyboard navigation, narrow screens, the opening technology services slide, service enquiries, all three product links and the Guad Books demo link.
 
 ## Enquiries
 

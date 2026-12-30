@@ -137,14 +137,9 @@ export const services: Service[] = [
 
 export const faqs: FAQ[] = [
   {
-    question: 'Can I try Guad Books?',
-    answer:
-      'Guad Books is in development. Request a demo through our contact page and tell us which bookkeeping, payroll or reporting task you would like to see. We’ll confirm what is available.',
-  },
-  {
     question: 'What does LeeqTech do?',
     answer:
-      'We build our own digital products, led by Guad Books, our accounting platform for Rwandan businesses. We also help organisations through technology consulting, web and mobile development, AI, data engineering, IT solutions and automation.',
+      'We provide technology consulting, web and mobile development, AI, data engineering, IT solutions and automation. We also build three products of our own — Guad Books, OrganizeMe and HabConnect.',
   },
   {
     question: 'How do we start a project?',
@@ -180,6 +175,11 @@ export const faqs: FAQ[] = [
     question: 'Do you offer support after delivery?',
     answer:
       'Discuss your handover, maintenance and ongoing support needs during scoping so that responsibilities and any support arrangements are clearly agreed.',
+  },
+  {
+    question: 'Can I try Guad Books?',
+    answer:
+      'Guad Books is in development. Request a demo through our contact page and tell us which bookkeeping, payroll or reporting task you would like to see. We’ll confirm what is available.',
   },
 ];
 

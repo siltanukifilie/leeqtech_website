@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(company.origin),
   title: { default: 'LeeqTech', template: '%s | LeeqTech' },
   description:
-    'LeeqTech builds digital products from Rwanda and helps organisations across Africa with development, AI, data, IT, automation and technology consulting.',
+    'LeeqTech provides technology services across Africa and builds its own software products in Kigali, Rwanda.',
   openGraph: {
     siteName: 'LeeqTech',
     type: 'website',

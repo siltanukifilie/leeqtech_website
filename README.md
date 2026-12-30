@@ -1,6 +1,6 @@
 # LeeqTech Website
 
-Leeq Technologies LTD builds Guad Books, OrganizeMe and HabConnect in Kigali. The website uses Next.js 16, React 19, TypeScript, Lucide, and a static export. See the [visual review](WEBSITE_AUDIT.md), [deployment guide](DEPLOYMENT.md), [content checklist](CONTENT_REQUIRED.md), [application review](AWS_ACTIVATE_READINESS.md) and [change log](CHANGELOG.md).
+Leeq Technologies LTD provides technology consulting, software development, AI, data engineering, IT and automation services from Kigali. It also builds Guad Books, OrganizeMe and HabConnect. The website uses Next.js 16, React 19, TypeScript, Lucide, and a static export. See the [visual review](WEBSITE_AUDIT.md), [deployment guide](DEPLOYMENT.md), [content checklist](CONTENT_REQUIRED.md), [application review](AWS_ACTIVATE_READINESS.md) and [change log](CHANGELOG.md).
 
 ## Local preview
 

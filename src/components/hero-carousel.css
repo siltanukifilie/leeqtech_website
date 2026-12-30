@@ -303,7 +303,7 @@
     top: 74px;
     right: 16px;
   }
-  .hero-carousel .hero-carousel__slide:first-child img {
+  .hero-carousel .hero-carousel__photo[data-slide='guad-books'] {
     object-position: 83% center !important;
   }
 }

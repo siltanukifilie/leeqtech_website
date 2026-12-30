@@ -24,7 +24,10 @@ export default function ContactPage() {
             <span>Let’s talk.</span>
           </h1>
           <p className="large-copy">Tell us what’s on your mind.</p>
-          <p>Request a Guad Books demo, ask about our other products or discuss a project.</p>
+          <p>
+            Tell us about your project, ask which service fits your needs or get in touch about one
+            of our products.
+          </p>
           <a
             href={company.whatsapp}
             target="_blank"

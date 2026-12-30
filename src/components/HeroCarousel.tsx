@@ -4,33 +4,59 @@ import Link from 'next/link';
 import { Pause, Play, ChevronLeft, ChevronRight, BookOpen, Folders, Users } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
 import { services } from '@/lib/content';
-import { products, productPath } from '@/lib/products';
-import { Sparkles, PanelsTopLeft } from 'lucide-react';
+import { products, flagship, productPath } from '@/lib/products';
+import { Sparkles, PanelsTopLeft, Handshake } from 'lucide-react';
 import './hero-carousel.css';
 
+const serviceSlides = {
+  consulting: {
+    title: 'Technology services',
+    headline: 'Software built around your business.',
+    description:
+      'We help you choose the right technology, build web and mobile apps, connect your systems and automate routine tasks.',
+    Icon: Handshake,
+    cta: 'Explore our services',
+    href: '/services/',
+  },
+  development: {
+    title: 'Web & mobile development',
+    headline: 'From prototype to launch.',
+    description:
+      'Give customers a place to book appointments, track orders or manage their accounts. We design and build the app with your team.',
+    Icon: PanelsTopLeft,
+    cta: 'Discuss your app',
+    href: '/contact/?service=Development',
+  },
+  ai: {
+    title: 'AI & automation',
+    headline: 'Spend less time searching for answers.',
+    description:
+      'We build AI assistants that help your team find information in company documents and automate routine reports.',
+    Icon: Sparkles,
+    cta: 'Explore AI services',
+    href: '/services/#service-ai',
+  },
+};
+
 const slides = [
+  ...services.flatMap((service) => {
+    const { id } = service;
+    if (id !== 'consulting' && id !== 'development' && id !== 'ai') return [];
+    return [{ ...service, ...serviceSlides[id], srcSet: undefined }];
+  }),
   ...products.map((p, i) => ({
     id: p.id,
     title: p.name,
     headline: p.headline,
     description: p.description,
     image: p.image,
+    srcSet: `${p.image.replace('.webp', '-800.webp')} 800w, ${p.image} ${p === flagship ? 1672 : 1536}w`,
     imagePosition: p.position,
     imageAlt: p.imageAlt,
     href: productPath(p),
     cta: 'Explore ' + p.name,
     Icon: [BookOpen, Folders, Users][i],
   })),
-  ...services
-    .filter((s) => ['ai', 'development'].includes(s.id))
-    .reverse()
-    .map((s) => ({
-      ...s,
-      Icon: s.id === 'ai' ? Sparkles : PanelsTopLeft,
-      title: s.id === 'ai' ? 'AI & automation' : 'Technology services',
-      cta: 'Explore our services',
-      href: s.id === 'ai' ? '/services/#service-ai' : '/services/',
-    })),
 ];
 
 const ROTATION_DELAY = 5 * 1000;
@@ -180,7 +206,7 @@ export default function HeroCarousel() {
     <section
       className="hero-carousel"
       ref={carouselRef}
-      aria-label="Explore products and services"
+      aria-label="Explore services and products"
       aria-roledescription="carousel"
       onFocusCapture={(event) => {
         if (event.target.matches(':focus-visible')) setKeyboardPaused(true);
@@ -249,11 +275,8 @@ export default function HeroCarousel() {
                     imageRefs.current[index] = element;
                   }}
                   src={slide.image}
-                  srcSet={
-                    index < products.length
-                      ? `${slide.image.replace('.webp', '-800.webp')} 800w, ${slide.image} ${index === 0 ? 1672 : 1536}w`
-                      : undefined
-                  }
+                  srcSet={slide.srcSet}
+                  data-slide={slide.id}
                   sizes="(max-width: 700px) 396px, (max-width: 1300px) 94vw, 1240px"
                   alt={slide.imageAlt}
                   width="1500"

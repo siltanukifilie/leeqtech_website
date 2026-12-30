@@ -8,8 +8,8 @@ import Brand from './Brand';
 import { products, productPath } from '@/lib/products';
 const navigation = [
   ['Home', '/'],
-  ['Products', '/products/'],
   ['Services', '/services/'],
+  ['Products', '/products/'],
   ['About', '/about/'],
   ['Insights', '/blog/'],
   ['FAQ', '/faq/'],

@@ -10,7 +10,7 @@ import {
 export const metadata = pageMeta(
   '/about/',
   'About',
-  'Based in Rwanda, LeeqTech builds its own digital products and helps organisations across Africa turn technology into practical solutions.',
+  'Meet Leeq Technologies LTD, a Kigali team providing technology consulting and software development across Africa and building its own digital products.',
 );
 export default function About() {
   return (
@@ -18,7 +18,7 @@ export default function About() {
       <PageIntro
         label="About LeeqTech"
         title="Leeq Technologies LTD"
-        description="Based in Kigali, we build software for financial management, productivity and community connections across Africa."
+        description="We help organisations across Africa choose technology, build software and improve how their teams work. We also develop our own digital products."
       />
       <AboutSection full />
       <Team />

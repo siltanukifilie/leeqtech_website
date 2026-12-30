@@ -28,18 +28,18 @@ type ContactWindow = Window & {
 };
 
 const SERVICES = [
-  'Guad Books demonstration',
-  'OrganizeMe enquiry',
-  'HabConnect enquiry',
-  'Product support',
-  'Business partnership',
-  'General enquiry',
   'Consulting',
   'Development',
   'AI technology',
   'Data engineering',
   'IT solutions',
   'Automation',
+  'Guad Books demonstration',
+  'OrganizeMe enquiry',
+  'HabConnect enquiry',
+  'Product support',
+  'Business partnership',
+  'General enquiry',
   'Not sure yet',
 ] as const;
 type Service = (typeof SERVICES)[number];
@@ -394,31 +394,6 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
           onChange={(e) => setValues({ ...values, company: e.target.value })}
         />
       </label>
-      <label className="field">
-        Product of interest
-        <select
-          name="product"
-          disabled={isSubmitting}
-          value={values.product}
-          onChange={(e) => {
-            const next = emptyValues(undefined, e.target.value);
-            const old = emptyValues(undefined, values.product);
-            setValues({
-              ...values,
-              product: next.product,
-              service:
-                values.service === old.service || !values.service ? next.service : values.service,
-              message:
-                values.message === old.message || !values.message ? next.message : values.message,
-            });
-          }}
-        >
-          <option value="">No specific product</option>
-          {products.map((p) => (
-            <option key={p.id}>{p.name}</option>
-          ))}
-        </select>
-      </label>
       <label className="field" htmlFor={`${id}-service`}>
         How can we help?
         <select
@@ -448,8 +423,33 @@ export function ContactForm({ initialService, initialProduct }: ContactFormProps
           <option value="">Choose a topic</option>
           {SERVICES.map((service) => (
             <option key={service} value={service}>
-              {service}
+              {service === 'Development' ? 'Web & mobile development' : service}
             </option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        Product of interest (optional)
+        <select
+          name="product"
+          disabled={isSubmitting}
+          value={values.product}
+          onChange={(e) => {
+            const next = emptyValues(undefined, e.target.value);
+            const old = emptyValues(undefined, values.product);
+            setValues({
+              ...values,
+              product: next.product,
+              service:
+                values.service === old.service || !values.service ? next.service : values.service,
+              message:
+                values.message === old.message || !values.message ? next.message : values.message,
+            });
+          }}
+        >
+          <option value="">No specific product</option>
+          {products.map((p) => (
+            <option key={p.id}>{p.name}</option>
           ))}
         </select>
       </label>

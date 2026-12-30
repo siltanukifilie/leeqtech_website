@@ -1,5 +1,9 @@
 # LeeqTech website review
 
+This comparison documents the first release (dc11cde). The homepage now opens with technology services and presents the three products together. Guad Books remains featured in the product catalogue.
+
+## Original review
+
 The updated site keeps the existing colours, brand artwork, typography, rounded surfaces, skyline, service interactions and chat. The first carousel slide and featured product now lead to Guad Books. Each product page describes its audience, development stage, planned workflow and enquiry path.
 
 ## Visual comparison

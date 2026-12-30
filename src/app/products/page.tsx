@@ -11,8 +11,7 @@ export default function Products() {
       <PageIntro
         label="Software by LeeqTech"
         title="Our products."
-
-        description="Explore Guad Books, our flagship accounting platform, alongside OrganizeMe and HabConnect."
+        description="We’re building Guad Books for accounting, OrganizeMe for managing projects and HabConnect for the Ethiopian diaspora."
       />
       <ProductsSection standalone />
       <ContactCTA />

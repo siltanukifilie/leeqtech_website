@@ -7,10 +7,8 @@ import { MessageCircle, Send, X } from 'lucide-react';
 type ChatMessage = { from: 'bot' | 'user'; text: string; emailHref?: string };
 
 const quickQuestions = [
-  'Can I try Guad Books?',
   'What does LeeqTech do?',
   'What services do you offer?',
-  'What products have you built?',
   'Can you build a web or mobile app?',
   'How can AI help my business?',
   'Can you improve our data and reports?',
@@ -18,6 +16,8 @@ const quickQuestions = [
   'How does a project start?',
   'How much does a project cost?',
   'Do you offer support after delivery?',
+  'What products have you built?',
+  'Can I try Guad Books?',
   'How can I contact you?',
 ];
 
@@ -37,7 +37,7 @@ function answerFor(question: string) {
   if (normalized.includes('habconnect'))
     return 'HabConnect is our community project for the Ethiopian diaspora, with country guides and local service discovery.';
   if (normalized.includes('what does leeqtech do'))
-    return 'We develop Guad Books, OrganizeMe and HabConnect from Kigali and offer technology services across Africa.';
+    return 'We provide technology consulting, build custom software and help teams connect systems and automate work. We also develop Guad Books, OrganizeMe and HabConnect in Kigali.';
   if (normalized.includes('service')) {
     return 'LeeqTech helps with consulting, web and mobile development, AI, data engineering, IT solutions and automation.';
   }

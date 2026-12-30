@@ -15,10 +15,10 @@ import { Recognition } from '@/components/Company';
 import { pageMeta } from '@/lib/seo';
 export const metadata = pageMeta(
   '/',
-  'Leeq Technologies | AI-powered software in Rwanda',
-  'Discover Guad Books, our flagship accounting platform for Rwandan businesses, and software for productivity and community connections.',
-  '/optimised/guad-books.webp',
-  'Guad Books by LeeqTech',
+  'Technology services and software products in Rwanda',
+  'LeeqTech provides technology consulting, web and mobile development, AI, data engineering, IT and automation across Africa. Explore our services and products.',
+  '/assets/photos/services/consulting-v3.webp',
+  'A technology consultant discussing a project with clients in Kigali',
 );
 export default function Home() {
   return (
@@ -28,30 +28,30 @@ export default function Home() {
         <div className="hero-intro">
           <p className="eyebrow">Built in Rwanda. Designed for Africa.</p>
           <h1 id="home-heading">
-            Intelligent software
-            <span>for Africa’s future.</span>
+            Technology services
+            <span>and digital products.</span>
           </h1>
           <div className="hero-description">
             <p>
-              LeeqTech builds software for businesses and communities across Africa. Our flagship
-              product, Guad Books, brings AI to accounting and tax preparation for Rwandan
-              businesses.
+              From our base in Kigali, we help organisations across Africa plan and build software,
+              connect their systems and automate everyday work. We also develop our own products for
+              accounting, productivity and community life.
             </p>
             <div className="hero-actions">
-              <Link href="/products/guad-books/" className="button button-primary">
-                Explore Guad Books
+              <Link href="/contact/" className="button button-primary">
+                Discuss a project
               </Link>
               <Link href="/products/" className="text-link">
-                All products
+                Our products
               </Link>
             </div>
           </div>
         </div>
       </section>
-      <AboutSection />
-      <ProductsSection />
-      <Recognition />
       <ServicesSection />
+      <ProductsSection />
+      <AboutSection />
+      <Recognition />
       <ProcessSection />
       <AfricaBanner />
       <BlogSection />

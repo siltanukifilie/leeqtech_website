@@ -59,17 +59,17 @@ export function ServicesSection({ detailed = false }: { detailed?: boolean }) {
         {!detailed && (
           <div className="section-heading">
             <div>
-              <p className="eyebrow">03 / Technology services</p>
+              <p className="eyebrow">01 / Technology services</p>
               <h2 id="services-heading">
-                The right technology.
+                What we can build
                 <br />
-                <span className="muted-heading">A meaningful difference.</span>
+                <span className="muted-heading">with your team.</span>
               </h2>
             </div>
             <div>
               <p>
-                From the first conversation to a working solution. Tell us what you need. We’ll help
-                you find a practical way forward.
+                Whether you need a customer portal, a reporting dashboard or an AI assistant, we can
+                help you plan, build and launch it.
               </p>
               <Link href="/services/" className="text-link">
                 Explore our services
@@ -156,22 +156,25 @@ export function AboutSection({ full = false }: { full?: boolean }) {
             </div>
           </div>
           <div className="about-copy">
-            <p className="eyebrow">01 / A shared ambition</p>
+            <p className="eyebrow">{full ? 'About us' : '03 / About LeeqTech'}</p>
             <h2 id="about-heading">
-              Product builders.
+              Technology partners.
               <br />
-              <span className="blue-text">Technology partners.</span>
+              <span className="blue-text">Product builders.</span>
             </h2>
             <p className="large-copy">We build software in {company.location}.</p>
             <p>
-              {company.legalName} develops Guad Books for small businesses and accountants. We also
-              build OrganizeMe for people managing projects and HabConnect for the Ethiopian
-              diaspora.
+              At {company.legalName}, we start by listening to the people who will use the software.
+              Together we decide what to build, test a prototype and plan the launch.
             </p>
             {full && (
               <p>
-                Our engineering team also works with organisations across Africa on web and mobile
-                applications, AI, data engineering and automation.
+                Alongside our work for clients, we develop{' '}
+                <Link className="text-link" href="/products/">
+                  our own products
+                </Link>
+                . We’re building Guad Books for bookkeeping, OrganizeMe for project planning and
+                HabConnect for the Ethiopian diaspora.
               </p>
             )}
             {!full && (
@@ -235,6 +238,11 @@ export function ProductsSection({ standalone = false }: { standalone?: boolean }
               <p className="eyebrow">02 / Products by LeeqTech</p>
               <h2 id="products-heading">Our software products.</h2>
             </div>
+            <div>
+              <Link href="/products/" className="text-link">
+                View all products
+              </Link>
+            </div>
           </div>
         )}
         {standalone && (
@@ -259,7 +267,7 @@ export function ProductsSection({ standalone = false }: { standalone?: boolean }
               </div>
               <div className="product-copy">
                 <p className="eyebrow">
-                  {product === flagship ? 'Flagship · ' : ''}
+                  {standalone && product === flagship ? 'Flagship · ' : ''}
                   {product.category}
                 </p>
                 <h3>{product.name}</h3>
@@ -273,7 +281,7 @@ export function ProductsSection({ standalone = false }: { standalone?: boolean }
                   <Link className="text-link" href={productPath(product)}>
                     Explore {product.name}
                   </Link>
-                  {product === flagship && (
+                  {standalone && product === flagship && (
                     <Link href={enquiryPath(product)} className="button button-primary">
                       {product.action}
                     </Link>

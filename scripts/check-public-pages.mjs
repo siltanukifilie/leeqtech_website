@@ -51,8 +51,17 @@ for (const url of urls) {
       schemas.some((s) => s['@type'] === type),
       url + ' ' + type,
     );
-  if (pathname === '/')
-    assert.match(html, /<article class="hero-carousel__slide is-active"[^>]*Guad Books/);
+  if (pathname === '/') {
+    assert.match(html, /<article class="hero-carousel__slide is-active"[^>]*Technology services/);
+    const main = html.split('<main')[1].split('</main>')[0];
+    const services = main.indexOf('id="services-heading"');
+    const products = main.indexOf('id="products-heading"');
+    assert(services > 0 && services < products, 'Show services before products');
+    assert.equal(main.match(/class="service-card service-flip-card"/g)?.length, 6);
+    assert.equal(main.match(/class="product-card"/g)?.length, 3);
+    assert.match(main, /href="\/services\/">Explore our services/);
+    assert.match(main, /href="\/contact\/">Discuss a project/);
+  }
 }
 for (const path of [
   'products/guad-books',

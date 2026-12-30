@@ -35,29 +35,47 @@
 #product-options a:hover {
   background: var(--green);
 }
-.product-grid {
+.products-section:not(.standalone-section) .product-visual {
+  aspect-ratio: 3 / 2;
+}
+.products-section:not(.standalone-section) .product-image {
+  height: 100%;
+  object-fit: cover;
+}
+.products-section:not(.standalone-section) .product-card,
+.products-section:not(.standalone-section) .product-copy {
+  display: flex;
+  flex-direction: column;
+}
+.products-section:not(.standalone-section) .product-copy {
+  flex: 1;
+}
+.products-section:not(.standalone-section) .tags {
+  margin-top: auto;
+}
+.standalone-section .product-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.product-card:first-child {
+.standalone-section .product-card:first-child {
   grid-column: 1/-1;
   display: grid;
   align-items: center;
   grid-template-columns: 1.15fr 1fr;
 }
-.product-card:first-child h3 {
+.standalone-section .product-card:first-child h3 {
   font-size: clamp(34px, 4vw, 50px);
 }
-.product-card:first-child .eyebrow {
+.standalone-section .product-card:first-child .eyebrow {
   color: var(--blue);
 }
 .product-copy > p:not(.eyebrow) {
   min-height: 0;
 }
-.product-card:first-child .product-visual {
+.standalone-section .product-card:first-child .product-visual {
   height: 100%;
   aspect-ratio: auto;
 }
-.product-card:first-child img {
+.standalone-section .product-card:first-child img {
   height: 100%;
   object-fit: cover;
   object-position: 69% center;
@@ -163,12 +181,12 @@
   min-width: 0;
 }
 @media (max-width: 960px) {
-  .product-card:first-child,
+  .standalone-section .product-card:first-child,
   .product-lead,
   .product-story {
     grid-template-columns: 1fr;
   }
-  .product-card:first-child .product-visual {
+  .standalone-section .product-card:first-child .product-visual {
     height: auto;
     aspect-ratio: 1672/941;
   }
@@ -194,7 +212,7 @@
   }
 }
 @media (max-width: 600px) {
-  .product-grid,
+  .standalone-section .product-grid,
   .feature-list {
     grid-template-columns: minmax(0, 1fr);
   }

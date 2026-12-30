@@ -24,6 +24,14 @@ export default function Footer() {
             </div>
           </div>
           <div className="footer-links">
+            <p className="eyebrow">Services</p>
+            {services.map((s) => (
+              <Link key={s.id} href={`/services/#service-${s.id}`}>
+                {s.title}
+              </Link>
+            ))}
+          </div>
+          <div className="footer-links">
             <p className="eyebrow">Products</p>
             {products.map((p) => (
               <Link key={p.id} href={productPath(p)}>
@@ -31,14 +39,6 @@ export default function Footer() {
               </Link>
             ))}
             <Link href="/products/">All products</Link>
-          </div>
-          <div className="footer-links">
-            <p className="eyebrow">Services</p>
-            {services.map((s) => (
-              <Link key={s.id} href={`/services/#service-${s.id}`}>
-                {s.title}
-              </Link>
-            ))}
           </div>
           <div className="footer-links">
             <p className="eyebrow">Company</p>

@@ -34,12 +34,12 @@ const { chromium } = require('playwright'),
       await p.getByRole('button', { name: 'Next slide' }).click();
       await p
         .locator('.hero-carousel__slide.is-active')
-        .filter({ hasText: 'OrganizeMe' })
+        .filter({ hasText: 'From prototype to launch.' })
         .waitFor();
       await p.getByRole('button', { name: 'Previous slide' }).click();
       await p
         .locator('.hero-carousel__slide.is-active')
-        .filter({ hasText: 'Guad Books' })
+        .filter({ hasText: 'Technology services' })
         .waitFor();
       await p.getByRole('button', { name: 'Show Consulting details' }).click();
       await p.getByRole('button', { name: 'Show Consulting summary' }).click();
