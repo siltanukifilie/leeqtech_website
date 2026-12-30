@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, MessageCircle, ChevronDown } from 'lucide-react';
 import Brand from './Brand';
-
 import { products, productPath } from '@/lib/products';
 const navigation = [
   ['Home', '/'],

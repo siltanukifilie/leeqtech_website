@@ -138,7 +138,11 @@ export default function DigitalBackground() {
 
   useEffect(() => {
     const background = backgroundRef.current;
-    if (!background) return;
+    if (
+      !background ||
+      !window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches
+    )
+      return;
     const moveBackground = (event: PointerEvent) => {
       const x = ((event.clientX / window.innerWidth) * 2 - 1) * 12;
       const y = ((event.clientY / window.innerHeight) * 2 - 1) * 10;

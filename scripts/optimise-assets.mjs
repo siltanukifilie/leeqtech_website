@@ -20,6 +20,12 @@ for (const [source, width] of Object.entries({
     .resize({ width, withoutEnlargement: true })
     .webp({ quality: 84 })
     .toFile(`public/optimised/${basename(source)}.webp`);
+  if (source === 'photos/kigali-city')
+    await file
+      .clone()
+      .resize({ width: 640 })
+      .webp({ quality: 80 })
+      .toFile('public/optimised/kigali-city-640.webp');
   if (source.startsWith('products/'))
     await file
       .clone()

@@ -271,7 +271,7 @@ export default function HeroCarousel() {
               <div className="hero-carousel__caption">
                 <h2>{slide.headline}</h2>
                 <p>{slide.description}</p>
-                <Link href={slide.href} tabIndex={active ? 0 : -1}>
+                <Link prefetch={false} href={slide.href} tabIndex={active ? 0 : -1}>
                   {slide.cta}
                 </Link>
               </div>

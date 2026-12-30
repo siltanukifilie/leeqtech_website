@@ -143,6 +143,8 @@ export function AboutSection({ full = false }: { full?: boolean }) {
           <div className="about-visual">
             <img
               src="/optimised/kigali-city.webp"
+              srcSet="/optimised/kigali-city-640.webp 640w, /optimised/kigali-city.webp 1100w"
+              sizes="(max-width: 600px) 90vw, (max-width:820px) 760px, 560px"
               alt="Kigali city and its green hills"
               width="1536"
               height="1024"
